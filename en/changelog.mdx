@@ -6,6 +6,14 @@ icon: "clock"
 
 <Note>Recent releases are detailed on this page. Releases before 2.25.0 are summarised at the end; linked guides describe current behaviour.</Note>
 
+<Update label="v2.74.7" description="2026-12-06">
+
+**Bundled libraries updated.** The HTML sanitizer shipped with the PDF library moves to its patched release, which closes two security advisories published in December 2026. TestPulse does not call the code path concerned, so this is a precaution. The build tools used to package the extension are refreshed too; none of them is part of the extension.
+
+Reports and every export format are unchanged. No scope or dependency is added, and cloud and Server 2022.1 behave as in 2.74.6.
+
+</Update>
+
 <Update label="v2.74.6" description="2026-11-17">
 
 **HTML report protection completed.** This completes the 2.74.4 HTML fix. The HTML report now also shows custom field labels and bug priorities as plain text. The theme colour is used only when it is a hexadecimal colour (`#rgb`, `#rrggbb` and their alpha forms), and any other value falls back to the default blue. The associated build becomes a link only when its address starts with `http` or `https`; otherwise its name is shown without a link.
