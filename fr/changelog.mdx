@@ -6,6 +6,14 @@ icon: "clock"
 
 <Note>Les versions récentes sont détaillées sur cette page. Les versions antérieures à 2.25.0 sont résumées en fin de page ; les guides liés décrivent le fonctionnement actuel.</Note>
 
+<Update label="v2.74.7" description="2026-12-06">
+
+**Bibliothèques embarquées mises à jour.** Le composant de nettoyage HTML livré avec la bibliothèque PDF passe à sa version corrigée, ce qui ferme deux avis de sécurité publiés en décembre 2026. TestPulse n'appelle pas le code concerné : c'est une précaution. Les outils de build qui servent à empaqueter l'extension sont eux aussi mis à jour ; aucun ne fait partie de l'extension.
+
+Les rapports et tous les formats d'export sont inchangés. Aucun scope ni aucune dépendance n'est ajouté ; le cloud et Server 2022.1 se comportent comme en 2.74.6.
+
+</Update>
+
 <Update label="v2.74.6" description="2026-11-17">
 
 **Protection du rapport HTML complétée.** Cette version complète le correctif HTML de la 2.74.4. Le rapport HTML affiche désormais aussi comme du texte les libellés des champs personnalisés et la priorité des bugs. La couleur du thème n'est appliquée que si elle est hexadécimale (`#rgb`, `#rrggbb` et leurs formes avec transparence) ; toute autre valeur est remplacée par le bleu par défaut. Le build associé ne devient un lien que si son adresse commence par `http` ou `https` ; sinon son nom s'affiche sans lien.
