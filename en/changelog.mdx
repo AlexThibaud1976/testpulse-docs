@@ -6,6 +6,22 @@ icon: "clock"
 
 <Note>Recent releases are detailed on this page. Releases before 2.25.0 are summarised at the end; linked guides describe current behaviour.</Note>
 
+<Update label="v2.76.0" description="2026-12-09">
+
+**Several people per contact field.** **IT Contact**, **Business Contact**, **Tester in charge** and **Approver** each accept up to five people. Pick a result of the Azure DevOps identity search (three characters at least), or type a name, and press **Enter** to add it. Each person appears as a label you can remove on its own, and the names are saved and exported in the order entered. A sixth person, or one already in the field, is refused with a message.
+
+**One role per approver.** The **Approver** field lists one line per approver, with the name and the role. When the role is required in your settings, generation waits until every approver has one.
+
+**One signature box per person.** On the signature page of the PDF and Word exports, a pre-filled box is repeated for each tester or each approver, with the approver's role under the name. Boxes are laid out three per row and continue on a new page when a page is full. A page with one, two or three boxes keeps the layout it had.
+
+**In the report.** With several approvers, PDF, Word and HTML write each name followed by its role in brackets. A report with one person per field and no role is exported exactly as before, in the five formats. A value saved earlier that contains a semicolon is now read as several people.
+
+**Cockpit wording.** The Cockpit and its help no longer say that the target is the plan's end date, which the Cockpit does not receive: the target is the date you enter on the screen. The calculation is unchanged.
+
+The stored format is unchanged, and no scope, dependency or Azure DevOps request is added. See [Generate a report](/en/reports/generate-a-report) and [export formats](/en/exports/formats).
+
+</Update>
+
 <Update label="v2.75.0" description="2026-12-07">
 
 **You are told when a report is not saved.** Azure DevOps refuses a stored document larger than 5 MB, and your history is a single document. TestPulse counted against 25 MB: once the real limit was reached, new reports were no longer saved and nothing said so. The **Report** screen now shows an error with the space that is missing and a button that opens **History**. The report stays on screen and can be exported. Any other save failure is reported too, and the XML import page shows the same messages.

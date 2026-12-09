@@ -23,7 +23,7 @@ Use the **autocomplete** dropdown to search plans by name or iteration path. Sui
 <Note>Suites, test cases, execution results and run history are each read **to exhaustion**. If any of them can't be confirmed complete, its own distinct banner says so on the report — never inside an export. A banner about case content never implies the pass rate is affected, and one about history never implies the suite list is.</Note>
 ## Form fields
 
-Required fields depend on **Settings → Field configuration**. Change number, Incident, Request, Objectives and criteria are optional by default; follow the indications on your form. **IT Contact**, **Business Contact**, **Tester** and **Approver** use Azure DevOps user autocomplete (type at least 2 characters).
+Required fields depend on **Settings → Field configuration**. Change number, Incident, Request, Objectives and criteria are optional by default; follow the indications on your form. **IT Contact**, **Business Contact**, **Tester** and **Approver** each accept **up to five people**: type at least 3 characters and pick a suggested Azure DevOps user, or type a name, then press **Enter** to add it.
 
 | Field | Description |
 | --- | --- |
@@ -39,9 +39,9 @@ Required fields depend on **Settings → Field configuration**. Change number, I
 | **Objectives** | Multi-line — line breaks are preserved in exports. |
 | **Entry criteria** | Multi-line — conditions for starting the campaign. |
 | **Exit criteria** | Multi-line — conditions for stopping the campaign. |
-| **Tester** | Person who performed the tests (ADO autocomplete). |
-| **Approver** | Person approving the report (ADO autocomplete). |
-| **Approver role** | The approver's function. |
+| **Tester** | People who performed the tests — up to five (ADO autocomplete). |
+| **Approver** | People approving the report — up to five, each with a role (ADO autocomplete). |
+| **Approver role** | Each approver's function, entered on the approver's line. |
 | **Report date** | Pre-filled with today's date. |
 | **Associated build** | Link an ADO build — autocomplete from recent builds (branch and status shown); a clickable link in PDF, HTML and Word (in HTML, only for an `http` or `https` address). |
 
@@ -62,7 +62,7 @@ Validation runs **in real time** in the form (a red / orange indicator per field
 
 **Soft length** — an optional threshold per field. Beyond it, an **orange, non-blocking** hint appears (*"n / threshold — may overflow on the cover page"*). It never blocks generation and never truncates the value — it only nudges you toward a readable cover page.
 
-<Note>Contacts (IT, Business, Tester, Approver) are **Azure DevOps identities**, so they carry **no regex and no soft length** — any stored pattern is ignored. They are grouped under **"Contacts & validation"**.</Note>
+<Note>Contacts (IT, Business, Tester, Approver) are **Azure DevOps identities**, so they carry **no regex and no soft length** — any stored pattern is ignored. They are grouped under **"Contacts & validation"**. Names are saved and exported in the order entered; a sixth person, or one already in the field, is refused.</Note>
 
 ## Reading the generated report
 

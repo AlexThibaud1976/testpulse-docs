@@ -6,6 +6,22 @@ icon: "clock"
 
 <Note>Les versions récentes sont détaillées sur cette page. Les versions antérieures à 2.25.0 sont résumées en fin de page ; les guides liés décrivent le fonctionnement actuel.</Note>
 
+<Update label="v2.76.0" description="2026-12-09">
+
+**Plusieurs personnes par champ de contact.** **Contact IT**, **Contact Business**, **Testeur en charge** et **Approbateur** acceptent chacun jusqu'à cinq personnes. Choisissez un résultat de la recherche d'identités Azure DevOps (trois caractères au moins), ou saisissez un nom, puis validez par **Entrée**. Chaque personne apparaît sous forme d'étiquette retirable une à une, et les noms sont enregistrés et exportés dans l'ordre de saisie. Une sixième personne, ou une personne déjà présente dans le champ, est refusée avec un message.
+
+**Un rôle par approbateur.** Le champ **Approbateur** liste une ligne par approbateur, avec le nom et le rôle. Quand le rôle est obligatoire dans vos réglages, la génération attend que chaque approbateur en ait un.
+
+**Une case de signature par personne.** Sur la page de signature des exports PDF et Word, une case pré-remplie est répétée pour chaque testeur ou chaque approbateur, avec le rôle de l'approbateur sous son nom. Les cases sont disposées par trois et se poursuivent sur une nouvelle page quand la page est pleine. Une page à une, deux ou trois cases garde sa mise en page.
+
+**Dans le rapport.** Avec plusieurs approbateurs, le PDF, le Word et le HTML écrivent chaque nom suivi de son rôle entre parenthèses. Un rapport à une personne par champ et sans rôle est exporté exactement comme avant, dans les cinq formats. Une valeur enregistrée auparavant qui contient un point-virgule est désormais lue comme plusieurs personnes.
+
+**Textes du Cockpit.** Le Cockpit et son aide ne disent plus que la cible est la date de fin du plan, que le Cockpit ne reçoit pas : la cible est la date que vous saisissez dans l'écran. Le calcul est inchangé.
+
+Le format de stockage est inchangé ; aucun scope, aucune dépendance ni aucune requête Azure DevOps n'est ajouté. Voir [Générer un rapport](/fr/reports/generate-a-report) et les [formats d'export](/fr/exports/formats).
+
+</Update>
+
 <Update label="v2.75.0" description="2026-12-07">
 
 **Vous êtes prévenu quand un rapport n'est pas enregistré.** Azure DevOps refuse un document stocké de plus de 5 Mo, et votre historique tient dans un seul document. TestPulse comptait sur 25 Mo : une fois la vraie limite atteinte, les nouveaux rapports n'étaient plus enregistrés et rien ne le disait. L'écran **Rapport** affiche désormais une erreur avec la place qui manque et un bouton qui ouvre l'**Historique**. Le rapport reste affiché et exportable. Tout autre échec d'enregistrement est signalé lui aussi, et la page d'import XML affiche les mêmes messages.
