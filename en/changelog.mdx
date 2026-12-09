@@ -6,6 +6,22 @@ icon: "clock"
 
 <Note>Recent releases are detailed on this page. Releases before 2.25.0 are summarised at the end; linked guides describe current behaviour.</Note>
 
+<Update label="v2.75.0" description="2026-12-07">
+
+**You are told when a report is not saved.** Azure DevOps refuses a stored document larger than 5 MB, and your history is a single document. TestPulse counted against 25 MB: once the real limit was reached, new reports were no longer saved and nothing said so. The **Report** screen now shows an error with the space that is missing and a button that opens **History**. The report stays on screen and can be exported. Any other save failure is reported too, and the XML import page shows the same messages.
+
+**Accurate storage gauges.** **History** shows the space really used, measured the way the server counts it: your own storage, and the project storage that holds the reports shared with the team, 5 MB each. A gauge is green below 70%, orange from 70 to 80% and red above, always with a label. A **Size** column gives the space each report takes.
+
+**Delete several reports at once.** The checkbox column now selects any number of reports, and **Quick selection** offers the reports older than 30, 90 or 180 days, or all but the latest of each plan. Deleting asks for confirmation and says how many points leave the trends. For a report you shared to the project, you choose whether the project copy is removed too. **Compare** is available when exactly two full reports are ticked; ticking a third no longer replaces the first.
+
+**Lighten a report to keep your trends.** A lightened report keeps its row, date, plan, status, notes and indicators, so the trends are unchanged. Its detailed results are removed: it can no longer be reopened, compared, exported or shared. The copy shared to the project stays complete. The action is confirmed and cannot be undone.
+
+**Your history is protected.** A history that cannot be read is no longer treated as empty: an error with a **Retry** button is shown and nothing is written until it can be read again. The same goes for the reports shared with the project. Multi-plan reports no longer store the images of their attachments, and the images stored by earlier versions are removed the next time the history is written. They are restored as before when a report is reloaded.
+
+The storage format is unchanged, and no scope, dependency or Azure DevOps request is added. See [Report history](/en/collaboration/history).
+
+</Update>
+
 <Update label="v2.74.7" description="2026-12-06">
 
 **Bundled libraries updated.** The HTML sanitizer shipped with the PDF library moves to its patched release, which closes two security advisories published in December 2026. TestPulse does not call the code path concerned, so this is a precaution. The build tools used to package the extension are refreshed too; none of them is part of the extension.

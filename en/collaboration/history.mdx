@@ -4,9 +4,9 @@ description: "Auto-saved history, compare two reports, the Draft to Approved wor
 icon: "history"
 ---
 
-Every generated report is **auto-saved** to your Azure DevOps Extension Data (user-scoped, 5 MB quota, **synchronised cross-browser** — your history follows you to any machine). Attachments are stripped before saving and re-fetched on restore.
+Every generated report is **auto-saved** to your Azure DevOps Extension Data (per user, **5 MB at most**, **synchronised cross-browser** — your history follows you to any machine). Attachment images are removed before saving and fetched again on restore. When a report cannot be saved, the Report screen says so — see **Storage** below.
 
-<Frame caption="The history list: one row per saved report, with filters, status and the storage gauge.">
+<Frame caption="The history list: one row per saved report, with filters, status and the storage gauges.">
   <img src="/images/en/history-list.png" alt="Report history list with filters, statuses and storage gauge" />
 </Frame>
 
@@ -28,7 +28,7 @@ Each entry shows the **bug source** it was built with — *Source: runs* or *Sou
 
 ## Compare two reports
 
-Select **two** reports from history to compare them side by side:
+Tick exactly **two** full reports in the list, then click **Compare** to see them side by side. A lightened report cannot be compared.
 
 - **Metrics diff** — pass-rate delta, totals, passed / failed / blocked / bugs. When the two reports were built from different [bug sources](/en/reports/campaign-bugs), a warning says the bug difference may come from that change rather than from the campaign.
 - **Improved** — tests that moved to Passed.
@@ -45,13 +45,37 @@ Each report carries a **status**: **Draft → Submitted → Approved** (and back
 
 ## Share to the project
 
-Toggle **Share with project** to make a report visible to all project members (a snapshot copied into the project scope). A blue **Shared** badge appears next to the plan name, with a **Shared by** line under it carrying the sharer's initials and name — your own reports read *Shared by you*. You can filter *My / Project / All*, and **any member** can move a shared report through its workflow (written to the project copy, audited who / when). Only the **original author** can unshare. A **quota indicator warns at 80%**.
+Toggle **Share with project** to make a report visible to all project members (a snapshot copied into the project scope). A blue **Shared** badge appears next to the plan name, with a **Shared by** line under it carrying the sharer's initials and name — your own reports read *Shared by you*. You can filter *My / Project / All*, and **any member** can move a shared report through its workflow (written to the project copy, audited who / when). Only the **original author** can unshare. The project has its own 5 MB of storage, with its own gauge: when it is full, sharing is refused with a message and the report is not marked as shared.
 
 <Note>Sharing publishes the snapshot that the dashboard widget reads — see the [Quality overview widget](/en/dashboard/quality-overview-widget).</Note>
 
-## CSV, notes & storage
+## CSV and notes
 
-Export all history as **CSV**, keep a **500-character note** per report, and watch the **storage indicator** (green → red above 80% of quota). Delete old reports to free space.
+Export all history as **CSV** and keep a **500-character note** per report.
+
+## Storage
+
+Azure DevOps allows **5 MB** for your history and **5 MB** for the reports shared in a project. Two gauges at the top of **History** show the space really used: green below 70%, orange from 70 to 80%, red above, each with a label. The **Size** column gives the space each report takes.
+
+When your history is full, a new report is **not saved**. The **Report** screen says so, gives the space that is missing and offers a button that opens **History**. The report stays on screen and can be exported, but it is lost when you close the page. A warning also appears when a report was saved but the storage is above 80%.
+
+### Select reports
+
+Tick any number of reports, or use the header checkbox to select every report shown, across all pages. **Quick selection** offers: all reports shown, older than 30, 90 or 180 days, all but the latest of each plan, none. Changing a filter clears the selection.
+
+### Delete
+
+**Delete** removes the selected reports after a confirmation that gives the number of reports, the space freed and the number of points that leave the trends. The bin icon of a row opens the same dialog. For reports you shared to the project, you choose between removing the project copy too and keeping it. Deletion cannot be undone.
+
+### Lighten
+
+**Lighten** keeps the row, date, plan, status, notes and indicators of a report, so your **trends are unchanged**, and removes its detailed results. A lightened report carries a badge and can no longer be reopened, compared, exported or shared. The copy shared to the project stays complete. Lightening cannot be undone.
+
+<Note>Removing the project copy of a report can change what the dashboard widget shows: it reads the latest report shared to the project.</Note>
+
+### If the history cannot be read
+
+An error with a **Retry** button is shown, and nothing can be changed until the history is read again. The list already on screen stays there.
 
 ## Related
 

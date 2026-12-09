@@ -4,9 +4,9 @@ description: "Historique auto-sauvegardé, comparer deux rapports, le workflow B
 icon: "history"
 ---
 
-Chaque rapport généré est **auto-sauvegardé** dans votre Azure DevOps Extension Data (user-scoped, quota 5 Mo, **synchronisé cross-navigateur** — votre historique vous suit sur toutes les machines). Les pièces jointes sont retirées avant sauvegarde et rechargées à la restauration.
+Chaque rapport généré est **auto-sauvegardé** dans votre Azure DevOps Extension Data (par utilisateur, **5 Mo au plus**, **synchronisé cross-navigateur** — votre historique vous suit sur toutes les machines). Les images des pièces jointes sont retirées avant sauvegarde et rechargées à la restauration. Quand un rapport ne peut pas être enregistré, l'écran Rapport le dit — voir **Stockage** plus bas.
 
-<Frame caption="La liste d''historique : une ligne par rapport enregistré, avec les filtres, le statut et la jauge de stockage.">
+<Frame caption="La liste d''historique : une ligne par rapport enregistré, avec les filtres, le statut et les jauges de stockage.">
   <img src="/images/fr/history-list.png" alt="Liste d'historique des rapports avec filtres, statuts et jauge de stockage" />
 </Frame>
 
@@ -28,7 +28,7 @@ Chaque entrée affiche la **source des bugs** avec laquelle elle a été constru
 
 ## Comparer deux rapports
 
-Sélectionnez **deux** rapports de l'historique pour les comparer côte à côte :
+Cochez exactement **deux** rapports complets dans la liste, puis cliquez sur **Comparer** pour les voir côte à côte. Un rapport allégé ne peut pas être comparé.
 
 - **Diff métriques** — delta de taux de réussite, totaux, passés / échoués / bloqués / bugs. Quand les deux rapports ont été construits avec des [sources de bugs](/fr/reports/campaign-bugs) différentes, un avertissement signale que l'écart de bugs peut venir de ce changement plutôt que de la campagne.
 - **Améliorés** — tests passés à Passed.
@@ -45,13 +45,37 @@ Chaque rapport porte un **statut** : **Brouillon → Soumis → Approuvé** (et 
 
 ## Partager au projet
 
-Activez **Partager avec le projet** pour rendre un rapport visible à tous les membres du projet (un instantané copié dans le scope projet). Un badge bleu **Partagé** apparaît à côté du nom du plan, avec en dessous une ligne **Partagé par** portant les initiales et le nom — vos propres rapports affichent *Partagé par vous*. Vous filtrez *Mes / Projet / Tous*, et **tout membre** peut faire évoluer le statut d'un rapport partagé (écrit sur la copie projet, tracé qui / quand). Seul l'**auteur original** peut dépublier. Un **indicateur de quota avertit à 80%**.
+Activez **Partager avec le projet** pour rendre un rapport visible à tous les membres du projet (un instantané copié dans le scope projet). Un badge bleu **Partagé** apparaît à côté du nom du plan, avec en dessous une ligne **Partagé par** portant les initiales et le nom — vos propres rapports affichent *Partagé par vous*. Vous filtrez *Mes / Projet / Tous*, et **tout membre** peut faire évoluer le statut d'un rapport partagé (écrit sur la copie projet, tracé qui / quand). Seul l'**auteur original** peut dépublier. Le projet dispose de ses propres 5 Mo de stockage, avec sa propre jauge : quand il est plein, le partage est refusé avec un message et le rapport n'est pas marqué comme partagé.
 
 <Note>Le partage publie l'instantané que lit le widget de dashboard — voir le [Widget Vue d'ensemble qualité](/fr/dashboard/quality-overview-widget).</Note>
 
-## CSV, notes & stockage
+## CSV et notes
 
-Exportez tout l'historique en **CSV**, gardez une **note de 500 caractères** par rapport, et surveillez l'**indicateur de stockage** (vert → rouge au-delà de 80% du quota). Supprimez d'anciens rapports pour libérer de l'espace.
+Exportez tout l'historique en **CSV** et gardez une **note de 500 caractères** par rapport.
+
+## Stockage
+
+Azure DevOps accorde **5 Mo** à votre historique et **5 Mo** aux rapports partagés d'un projet. Deux jauges en haut de l'**Historique** indiquent la place réellement occupée : vert en dessous de 70 %, orange de 70 à 80 %, rouge au-delà, chacune avec un libellé. La colonne **Taille** donne la place occupée par chaque rapport.
+
+Quand votre historique est plein, un nouveau rapport n'est **pas enregistré**. L'écran **Rapport** le dit, indique la place qui manque et propose un bouton qui ouvre l'**Historique**. Le rapport reste affiché et exportable, mais il est perdu à la fermeture de la page. Un avertissement apparaît aussi quand un rapport a été enregistré mais que le stockage dépasse 80 %.
+
+### Sélectionner des rapports
+
+Cochez autant de rapports que nécessaire, ou utilisez la case d'en-tête pour sélectionner tous les rapports affichés, toutes pages confondues. La **Sélection rapide** propose : tous les rapports affichés, plus anciens que 30, 90 ou 180 jours, tout sauf le dernier de chaque plan, aucun. Changer un filtre vide la sélection.
+
+### Supprimer
+
+**Supprimer** retire les rapports sélectionnés après une confirmation qui donne le nombre de rapports, la place libérée et le nombre de points qui quittent les tendances. L'icône de corbeille d'une ligne ouvre le même dialogue. Pour les rapports que vous avez partagés au projet, vous choisissez entre retirer aussi la copie du projet et la garder. La suppression est définitive.
+
+### Alléger
+
+**Alléger** garde la ligne, la date, le plan, le statut, les notes et les indicateurs d'un rapport : vos **tendances ne changent pas**. Le détail de ses résultats est retiré. Un rapport allégé porte un badge et ne peut plus être rouvert, comparé, exporté ni partagé. La copie partagée au projet reste complète. L'allègement est définitif.
+
+<Note>Retirer la copie de projet d'un rapport peut changer ce qu'affiche le widget de dashboard : il lit le dernier rapport partagé au projet.</Note>
+
+### Si l'historique ne peut pas être lu
+
+Une erreur avec un bouton **Réessayer** s'affiche, et rien ne peut être modifié tant que la lecture échoue. La liste déjà affichée reste en place.
 
 ## À suivre
 

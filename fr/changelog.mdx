@@ -6,6 +6,22 @@ icon: "clock"
 
 <Note>Les versions récentes sont détaillées sur cette page. Les versions antérieures à 2.25.0 sont résumées en fin de page ; les guides liés décrivent le fonctionnement actuel.</Note>
 
+<Update label="v2.75.0" description="2026-12-07">
+
+**Vous êtes prévenu quand un rapport n'est pas enregistré.** Azure DevOps refuse un document stocké de plus de 5 Mo, et votre historique tient dans un seul document. TestPulse comptait sur 25 Mo : une fois la vraie limite atteinte, les nouveaux rapports n'étaient plus enregistrés et rien ne le disait. L'écran **Rapport** affiche désormais une erreur avec la place qui manque et un bouton qui ouvre l'**Historique**. Le rapport reste affiché et exportable. Tout autre échec d'enregistrement est signalé lui aussi, et la page d'import XML affiche les mêmes messages.
+
+**Des jauges de stockage justes.** L'**Historique** indique la place réellement occupée, mesurée comme le serveur la compte : votre stockage, et celui du projet, qui porte les rapports partagés avec l'équipe, 5 Mo chacun. Une jauge est verte en dessous de 70 %, orange de 70 à 80 % et rouge au-delà, toujours avec un libellé. Une colonne **Taille** donne la place occupée par chaque rapport.
+
+**Supprimer plusieurs rapports à la fois.** La colonne de cases à cocher sélectionne désormais autant de rapports que nécessaire, et la **Sélection rapide** propose les rapports plus anciens que 30, 90 ou 180 jours, ou tout sauf le dernier de chaque plan. La suppression demande une confirmation et indique combien de points quittent les tendances. Pour un rapport que vous avez partagé au projet, vous choisissez si la copie du projet est retirée elle aussi. **Comparer** est disponible quand exactement deux rapports complets sont cochés ; en cocher un troisième ne remplace plus le premier.
+
+**Alléger un rapport pour garder vos tendances.** Un rapport allégé garde sa ligne, sa date, son plan, son statut, ses notes et ses indicateurs : les tendances ne changent pas. Le détail de ses résultats est retiré : il ne peut plus être rouvert, comparé, exporté ni partagé. La copie partagée au projet reste complète. L'action est confirmée et définitive.
+
+**Votre historique est protégé.** Un historique qui ne peut pas être lu n'est plus traité comme vide : une erreur avec un bouton **Réessayer** s'affiche et rien n'est écrit tant que la lecture échoue. Il en va de même des rapports partagés avec le projet. Les rapports multi-plans n'enregistrent plus les images de leurs pièces jointes, et les images enregistrées par les versions précédentes sont retirées à la prochaine écriture de l'historique. Elles sont restituées comme avant au rechargement d'un rapport.
+
+Le format de stockage est inchangé ; aucun scope, aucune dépendance ni aucune requête Azure DevOps n'est ajouté. Voir l'[Historique des rapports](/fr/collaboration/history).
+
+</Update>
+
 <Update label="v2.74.7" description="2026-12-06">
 
 **Bibliothèques embarquées mises à jour.** Le composant de nettoyage HTML livré avec la bibliothèque PDF passe à sa version corrigée, ce qui ferme deux avis de sécurité publiés en décembre 2026. TestPulse n'appelle pas le code concerné : c'est une précaution. Les outils de build qui servent à empaqueter l'extension sont eux aussi mis à jour ; aucun ne fait partie de l'extension.
