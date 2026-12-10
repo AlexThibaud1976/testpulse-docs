@@ -8,7 +8,7 @@ Une session exploratoire est souvent le dernier regard humain sur une livraison 
 
 ## L'échelle des environnements
 
-Chaque projet démarre sur une échelle proposée — **TEST → QUAL → PROD**. Un administrateur peut la renommer, la réordonner, l'allonger ou la raccourcir dans **Réglages › Environnements**. Un nom de palier ne peut pas être vide, ne peut pas répéter un palier existant (casse ignorée) et ne peut pas contenir `;`, `,`, `>` ni `:` — le message nomme la règle enfreinte. **Rétablir l'échelle proposée** ramène la valeur par défaut.
+Chaque projet démarre sur une échelle proposée — **TEST → QUAL → PROD**. Un administrateur du projet peut la renommer, la réordonner, l'allonger ou la raccourcir dans **Réglages › Environnements**. Un profil d'équipe peut porter sa propre échelle tant que le projet ne la verrouille pas : à l'ouverture d'une session, l'échelle est celle du profil dont l'équipe couvre la zone de la fiche, sinon celle du projet (voir [Règles du projet et profils d'équipe](/fr/configuration/project-rules)). Un nom de palier ne peut pas être vide, ne peut pas répéter un palier existant (casse ignorée) et ne peut pas contenir `;`, `,`, `>` ni `:` — le message nomme la règle enfreinte. **Rétablir l'échelle proposée** ramène la valeur par défaut.
 
 Vider l'échelle **désactive la fonctionnalité pour tout le projet** : ni sélecteur au démarrage, ni bloc à la clôture, ni bande dans le rapport. Une échelle vide et un projet jamais configuré sont deux choses différentes et sont stockées comme deux choses différentes — une configuration illisible retombe sur l'échelle proposée, jamais sur *désactivé*.
 
@@ -45,7 +45,7 @@ Jusqu'à cette version, l'extension n'écrivait que sur ce qu'elle créait elle-
 - **Une seule cible** — la fiche depuis laquelle la session a été menée, jamais une autre.
 - **Deux champs** — ses tags et un commentaire de discussion. Jamais un état, une affectation ou un lien.
 - **Un seul déclencheur** — votre clic sur *Clôturer*, avec une décision sélectionnée, après que l'encadré a nommé la fiche et montré le tag exact.
-- **Un seul interrupteur** — un administrateur peut la désactiver pour tout le projet dans Réglages › Environnements.
+- **Un seul interrupteur** — un administrateur du projet peut la désactiver pour tout le projet dans Réglages › Environnements.
 
 Seule une décision précédente **sur la même transition** est remplacée : une décision posée sur un palier antérieur reste sur la fiche, et l'échelle garde son historique.
 

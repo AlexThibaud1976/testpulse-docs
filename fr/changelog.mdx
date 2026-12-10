@@ -6,6 +6,24 @@ icon: "clock"
 
 <Note>Les versions récentes sont détaillées sur cette page. Les versions antérieures à 2.25.0 sont résumées en fin de page ; les guides liés décrivent le fonctionnement actuel.</Note>
 
+<Update label="v2.77.0" description="2026-12-10">
+
+**Règles du projet.** Une entrée **TestPulse** dans **Project Settings → Extensions**, accessible aussi par **Paramètres → Règles du projet**, permet aux administrateurs du projet de donner une portée à chaque réglage : verrouillé pour tout le projet, défaut du projet qu'un profil d'équipe peut remplacer, ou laissé aux membres. Les seuils et calculs, le périmètre de la traçabilité, le formulaire du rapport, la fiche de signature, la marque et les sections des exports peuvent être imposés.
+
+**Profils d'équipe.** Un profil appartient à une équipe et s'applique aux plans de test qui lui sont rattachés, jamais à une personne. Un administrateur d'équipe ne modifie que le profil de sa propre équipe, quand le projet l'autorise : une équipe ne change jamais les réglages des autres.
+
+**Ce que voient les membres.** Une valeur imposée est en lecture seule dans les Paramètres et affiche son origine, **Imposé par le projet** ou **Profil : nom**. Votre valeur personnelle est conservée et s'applique de nouveau quand la règle est levée.
+
+**Rapports.** Un rapport généré sous des règles de projet nomme le profil appliqué, ou **Défaut du projet**, à l'écran et dans les exports. Quand un rapport porte sur des plans de profils différents, un seul calcul est fait avec la valeur la plus sévère de chaque réglage qui diffère, et un avertissement le signale. Un rapport enregistré n'est jamais recalculé.
+
+**Réglages partagés réservés aux administrateurs du projet.** Le barème qualité, la source des bugs, les environnements, le réglage du Cockpit et l'option de la dérive d'exigences ne sont désormais modifiables que par les administrateurs du projet, même dans un projet qui ne pose aucune règle. Les valeurs en place sont conservées. Les environnements peuvent différer par équipe, via son profil.
+
+**Libellés de champ par langue.** Un champ du formulaire du rapport garde un libellé commun aux deux langues, ou prend un libellé français et un libellé anglais, utilisés par le formulaire et par les exports PDF, HTML et Word.
+
+Un projet qui ne pose aucune règle garde les mêmes écrans de réglages personnels et les mêmes exports. Aucun scope ni aucune dépendance n'est ajouté ; TestPulse lit qui administre le projet et ses équipes, et le verrou est appliqué par TestPulse, non par les permissions d'Azure DevOps. Voir [Règles du projet et profils d'équipe](/fr/configuration/project-rules).
+
+</Update>
+
 <Update label="v2.76.0" description="2026-12-09">
 
 **Plusieurs personnes par champ de contact.** **Contact IT**, **Contact Business**, **Testeur en charge** et **Approbateur** acceptent chacun jusqu'à cinq personnes. Choisissez un résultat de la recherche d'identités Azure DevOps (trois caractères au moins), ou saisissez un nom, puis validez par **Entrée**. Chaque personne apparaît sous forme d'étiquette retirable une à une, et les noms sont enregistrés et exportés dans l'ordre de saisie. Une sixième personne, ou une personne déjà présente dans le champ, est refusée avec un message.

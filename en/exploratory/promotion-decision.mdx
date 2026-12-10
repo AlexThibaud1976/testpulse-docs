@@ -8,7 +8,7 @@ An exploratory session is often the last human look at a delivery before it move
 
 ## The environment ladder
 
-Every project starts with a suggested ladder — **TEST → QUAL → PROD**. An administrator can rename, reorder, extend or shorten it under **Settings › Environment stages**. A stage name may not be empty, may not repeat an existing one (case ignored), and may not contain `;`, `,`, `>` or `:` — the message names which rule you hit. **Restore the suggested ladder** brings the default back.
+Every project starts with a suggested ladder — **TEST → QUAL → PROD**. A project administrator can rename, reorder, extend or shorten it under **Settings › Environment stages**. A team profile can carry its own ladder unless the project locks it: when a session opens, the ladder is that of the profile whose team covers the area of the work item, otherwise that of the project (see [Project rules and team profiles](/en/configuration/project-rules)). A stage name may not be empty, may not repeat an existing one (case ignored), and may not contain `;`, `,`, `>` or `:` — the message names which rule you hit. **Restore the suggested ladder** brings the default back.
 
 Emptying the ladder **disables the feature for the whole project**: no selector when starting a session, no block when closing, no band in the report. An empty ladder and a project that was never configured are two different things and are stored as two different things — a configuration that cannot be read falls back to the suggested ladder, never to *disabled*.
 
@@ -45,7 +45,7 @@ Until this release, the extension only ever wrote to what it created itself. Rep
 - **One target** — the work item the session was run from, never another.
 - **Two fields** — its tags and one discussion comment. Never a state, an assignment or a link.
 - **One trigger** — your click on *Close*, with a decision selected, after the preview box has named the work item and shown the exact tag.
-- **One switch** — an administrator can turn it off for the whole project under Settings › Environment stages.
+- **One switch** — a project administrator can turn it off for the whole project under Settings › Environment stages.
 
 It only replaces a previous decision **on the same transition**: a decision recorded on an earlier stage stays on the work item, so the ladder keeps its history.
 

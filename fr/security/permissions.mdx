@@ -43,6 +43,12 @@ Une capture est téléversée dans Azure DevOps **à sa validation dans l'édite
 
 Quand une **décision de passage** est enregistrée et que son report est activé, TestPulse ajoute un tag et un commentaire à la **fiche hôte**. Il ne change pas son état ni son affectation. Le report est sauté si la fiche porte des modifications non enregistrées et peut être désactivé au niveau projet. Voir [Décision de passage](/fr/exploratory/promotion-decision).
 
+## Règles du projet et profils d'équipe
+
+La modification des [règles du projet](/fr/configuration/project-rules) est réservée aux **administrateurs du projet** ; un **administrateur d'équipe** modifie le profil dont son équipe est propriétaire, quand le projet l'autorise. Pour en décider, TestPulse lit deux droits Azure DevOps : le droit d'écriture sur le projet, et le droit de gérer les membres de l'équipe propriétaire. Aucun scope n'est ajouté pour cela.
+
+<Warning>Ce verrou est appliqué par TestPulse. Extension Data ne porte aucune permission propre : le verrou évite une modification faite par accident ; il ne remplace pas les permissions d'Azure DevOps.</Warning>
+
 ## Ré-approbation d'une extension mise à jour
 
 Quand une version ajoute un scope, un administrateur de l'organisation doit approuver les nouvelles permissions de l'extension. Un utilisateur ne peut pas résoudre ce blocage en modifiant ses options TestPulse. Demandez à l'administrateur de vérifier l'état d'approbation.

@@ -1,0 +1,82 @@
+---
+title: "Project rules and team profiles"
+description: "Impose settings for a whole project, give a team its own values, and see what applies to a report."
+icon: "sliders-horizontal"
+---
+
+By default every member sets TestPulse for themselves. Project rules let the administrators of a project decide which settings are common, and team profiles let each team keep its own values without changing those of the other teams. A project that sets no rule keeps the same personal settings screens and the same exports as before.
+
+## Where to find it
+
+- **Project Settings → Extensions → TestPulse** in Azure DevOps.
+- **Settings → Project rules** in TestPulse.
+
+Both open the same screens, with the same rights.
+
+## Who can change what
+
+| Who | What they change |
+|---|---|
+| **Project administrator** | The rules of the project, every team profile, and the switch that lets team administrators change their own profile. |
+| **Team administrator** | The profile owned by their team only, when the project allows it. They attach free plans covered by one of the team's areas. |
+| **Member** | Their personal values, for every setting the project leaves to members. Imposed values are shown read-only. |
+
+## Scopes of a setting
+
+Project administrators give each setting a scope:
+
+| Scope | Effect |
+|---|---|
+| **Locked for the whole project** | One value for everyone; no profile and no member can change it. |
+| **Project default** | The value applies unless a team profile replaces it. |
+| **Left to members** | Each member keeps their own value, as before. |
+
+These settings can be imposed: thresholds and calculations (green and orange thresholds, flaky test, regression alert, pass rate weighting), the traceability scope, the report form, the sign-off sheet, branding and the export sections. The report form is set as a block. **Use my current values** prefills a page with your own preferences without saving anything. Before saving, a confirmation lists the settings whose scope changes, and the overview keeps a journal of the most recent changes.
+
+<Note>The quality scale, the bug source, the environment stages, the Cockpit setting and the requirement drift option are shared by nature. They are changed by project administrators only, even in a project that sets no rule. A team profile can carry its own value for them unless the project locks them, except the requirement drift option, which stays at project level.</Note>
+
+## Team profiles
+
+A profile belongs to one team, chosen among the teams of the project. It applies to the **test plans attached to it**, never to a person. Each setting of a profile is in one of these states: **Locked by the project**, **Inherits from the project**, or **Own to the profile**.
+
+A plan is attached with **Attach a plan**. A team administrator can attach a free plan when its area is covered by one of the team's areas. A team that has the project root among its areas cannot own a profile: it would cover every plan of the project.
+
+## Which value applies
+
+TestPulse reads, in this order, and stops at the first value found:
+
+<Steps>
+  <Step title="Project lock">The value locked for the whole project.</Step>
+  <Step title="Profile of the plan">The value own to the profile the plan is attached to. Without a plan, this step is skipped.</Step>
+  <Step title="Project default">The value set as project default.</Step>
+  <Step title="Personal value">The member's own setting.</Step>
+  <Step title="Shipped value">The value delivered with TestPulse.</Step>
+</Steps>
+
+## What members see
+
+In Settings, an imposed value is read-only and shows its origin: **Imposed by the project** or **Profile: name**. A banner counts the imposed values of the page, and **See the values for** shows the values of a profile without changing anything. Your personal value is kept and applies again when the rule is lifted.
+
+The report form, the checks of the Report screen, the on-screen report, the Trends tab, the traceability switch of the plan selector and the exploratory session PDFs follow the value in force.
+
+## Reports
+
+A report generated under project rules names the profile applied, or **Project default**, on screen and in the exports, and keeps the thresholds in force. A saved report is never recalculated.
+
+When a report covers plans attached to different profiles, one calculation is made. For each setting that differs, the most severe value is kept when an order exists: the highest green and orange thresholds, the lowest flaky and regression thresholds, the most severe scale among Strict, Standard and Ramp-up. Otherwise the project default applies, and presentation follows the project default. A warning says so before generation, at the top of the report and on the cover of the exports.
+
+## Environment stages per team
+
+When an exploratory session opens, the ladder is that of the project if it is locked, otherwise that of the profile whose team covers the area of the work item (the deepest area first), otherwise that of the project. See [Promotion decision](/en/exploratory/promotion-decision).
+
+## What the lock is
+
+<Warning>The lock is applied by TestPulse: Extension Data carries no permission of its own. It prevents a change made by accident; it does not replace Azure DevOps permissions. No permission scope is added: TestPulse only reads who administers the project and its teams.</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Settings & imports" icon="settings" href="/en/configuration/settings-and-import">The personal and shared settings.</Card>
+  <Card title="Permissions" icon="lock" href="/en/security/permissions">Scopes, and who can change the rules.</Card>
+  <Card title="Quality Gate — grade & GO/NO-GO" icon="shield-check" href="/en/quality/quality-gate">The scale a project or a profile applies.</Card>
+</CardGroup>

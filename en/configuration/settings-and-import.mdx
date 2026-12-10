@@ -6,7 +6,7 @@ icon: "settings"
 
 ## The Settings screen
 
-Most settings persist **per user** via Azure DevOps Extension Data; a few (a shared scale profile, project-shared reports, the environment stages, the Cockpit's load per tester, the bug source) are **project-scoped** so a whole team sees the same thing.
+Most settings persist **per user** via Azure DevOps Extension Data; a few (a shared scale profile, project-shared reports, the environment stages, the Cockpit's load per tester, the bug source) are **project-scoped** so a whole team sees the same thing. Project administrators can also impose settings for the whole project, or give a team its own values: see [Project rules and team profiles](/en/configuration/project-rules).
 
 <Frame caption="The Settings screen, on the Brand & cover page section.">
   <img src="/images/en/settings-branding.png" alt="TestPulse Settings screen showing the branding and cover page section" />
@@ -25,6 +25,8 @@ Most settings persist **per user** via Azure DevOps Extension Data; a few (a sha
 | **Assess coverage depth** | The opt-in depth analysis — see [Coverage depth](/en/quality/coverage-depth). |
 | **Environment stages** | The project ladder (TEST → QUAL → PROD by default) and the switch for reporting on the host work item — see [Promotion decision](/en/exploratory/promotion-decision). |
 | **Cockpit** | *Show load per tester* — a project setting, on by default; when off, the card disappears for everyone and testers are not read — see [Execution Cockpit](/en/cockpit/execution-cockpit). |
+
+<Note>The quality scale, the bug source, the environment stages, the Cockpit setting and the requirement drift option are changed by **project administrators only**. Other members see the value, with its author and date when the setting carries them. A value imposed by the project or by a team profile is shown read-only in Settings, labelled **Imposed by the project** or **Profile: name**; your personal value is kept and applies again when the rule is lifted.</Note>
 
 ## Import external results
 
@@ -51,4 +53,5 @@ Toggle **Multi-plan mode** in the plan selector to pick several plans. A single 
 <CardGroup cols={2}>
   <Card title="Export formats" icon="file-output" href="/en/exports/formats">What each format contains.</Card>
   <Card title="Quality Gate — grade & GO/NO-GO" icon="shield-check" href="/en/quality/quality-gate">The scale profile lives here.</Card>
+  <Card title="Project rules and team profiles" icon="sliders-horizontal" href="/en/configuration/project-rules">What a project imposes, and what a team sets for itself.</Card>
 </CardGroup>

@@ -1,0 +1,82 @@
+---
+title: "Règles du projet et profils d'équipe"
+description: "Imposer des réglages à tout un projet, donner ses propres valeurs à une équipe, et voir ce qui s'applique à un rapport."
+icon: "sliders-horizontal"
+---
+
+Par défaut, chaque membre règle TestPulse pour lui-même. Les règles du projet permettent aux administrateurs d'un projet de décider quels réglages sont communs, et les profils d'équipe permettent à chaque équipe de garder ses propres valeurs sans modifier celles des autres équipes. Un projet qui ne pose aucune règle garde les mêmes écrans de réglages personnels et les mêmes exports qu'avant.
+
+## Où le trouver
+
+- **Project Settings → Extensions → TestPulse** dans Azure DevOps.
+- **Paramètres → Règles du projet** dans TestPulse.
+
+Les deux ouvrent les mêmes écrans, avec les mêmes droits.
+
+## Qui peut modifier quoi
+
+| Qui | Ce qu'il modifie |
+|---|---|
+| **Administrateur du projet** | Les règles du projet, tous les profils d'équipe, et l'interrupteur qui autorise les administrateurs d'équipe à modifier leur propre profil. |
+| **Administrateur d'équipe** | Le seul profil dont son équipe est propriétaire, quand le projet l'autorise. Il rattache les plans libres couverts par une des zones de l'équipe. |
+| **Membre** | Ses valeurs personnelles, pour tout réglage que le projet laisse aux membres. Les valeurs imposées s'affichent en lecture seule. |
+
+## Portées d'un réglage
+
+Les administrateurs du projet donnent une portée à chaque réglage :
+
+| Portée | Effet |
+|---|---|
+| **Verrouillé pour tout le projet** | Une seule valeur pour tous ; aucun profil ni aucun membre ne peut la changer. |
+| **Défaut du projet** | La valeur s'applique tant qu'un profil d'équipe ne la remplace pas. |
+| **Laissé aux membres** | Chaque membre garde sa propre valeur, comme avant. |
+
+Ces réglages peuvent être imposés : seuils et calculs (seuils vert et orange, test instable, alerte de régression, pondération du taux de réussite), périmètre de la traçabilité, formulaire du rapport, fiche de signature, marque et sections des exports. Le formulaire du rapport se règle en bloc. **Reprendre mes valeurs actuelles** pré-remplit une page avec vos propres préférences sans rien enregistrer. Avant l'enregistrement, une confirmation liste les réglages dont la portée change, et la vue d'ensemble tient un journal des dernières modifications.
+
+<Note>Le barème qualité, la source des bugs, les environnements, le réglage du Cockpit et l'option de la dérive d'exigences sont partagés par nature. Ils ne sont modifiables que par les administrateurs du projet, même dans un projet qui ne pose aucune règle. Un profil d'équipe peut porter sa propre valeur pour eux tant que le projet ne les verrouille pas, sauf l'option de la dérive d'exigences, qui reste au niveau du projet.</Note>
+
+## Profils d'équipe
+
+Un profil appartient à une équipe, choisie parmi les équipes du projet. Il s'applique aux **plans de test qui lui sont rattachés**, jamais à une personne. Chaque réglage d'un profil est dans un de ces états : **Verrouillé par le projet**, **Hérite du projet** ou **Propre au profil**.
+
+Un plan se rattache avec **Rattacher un plan**. Un administrateur d'équipe peut rattacher un plan libre quand sa zone est couverte par une des zones de l'équipe. Une équipe qui a la racine du projet parmi ses zones ne peut pas être propriétaire d'un profil : elle couvrirait tous les plans du projet.
+
+## Quelle valeur s'applique
+
+TestPulse lit, dans cet ordre, et s'arrête à la première valeur trouvée :
+
+<Steps>
+  <Step title="Verrou du projet">La valeur verrouillée pour tout le projet.</Step>
+  <Step title="Profil du plan">La valeur propre au profil auquel le plan est rattaché. Sans plan, cette étape est ignorée.</Step>
+  <Step title="Défaut du projet">La valeur posée comme défaut du projet.</Step>
+  <Step title="Valeur personnelle">Le réglage du membre.</Step>
+  <Step title="Valeur livrée">La valeur fournie avec TestPulse.</Step>
+</Steps>
+
+## Ce que voient les membres
+
+Dans les Paramètres, une valeur imposée est en lecture seule et affiche son origine : **Imposé par le projet** ou **Profil : nom**. Un bandeau compte les valeurs imposées de la page, et **Voir les valeurs pour** montre les valeurs d'un profil sans rien modifier. Votre valeur personnelle est conservée et s'applique de nouveau quand la règle est levée.
+
+Le formulaire du rapport, les contrôles de l'écran Rapport, le rapport à l'écran, l'onglet Tendances, l'interrupteur de traçabilité du sélecteur de plan et les PDF de session exploratoire suivent la valeur en vigueur.
+
+## Rapports
+
+Un rapport généré sous des règles de projet nomme le profil appliqué, ou **Défaut du projet**, à l'écran et dans les exports, et conserve les seuils en vigueur. Un rapport enregistré n'est jamais recalculé.
+
+Quand un rapport porte sur des plans rattachés à des profils différents, un seul calcul est fait. Pour chaque réglage qui diffère, la valeur la plus sévère est retenue quand un ordre existe : les seuils vert et orange les plus hauts, les seuils de test instable et de régression les plus bas, le barème le plus sévère entre Strict, Standard et Montée en charge. Sinon le défaut du projet s'applique, et la présentation suit le défaut du projet. Un avertissement le signale avant la génération, en tête du rapport et sur la couverture des exports.
+
+## Environnements par équipe
+
+À l'ouverture d'une session exploratoire, l'échelle est celle du projet si elle est verrouillée, sinon celle du profil dont l'équipe couvre la zone de la fiche (la zone la plus profonde d'abord), sinon celle du projet. Voir [Décision de promotion](/fr/exploratory/promotion-decision).
+
+## Ce qu'est le verrou
+
+<Warning>Le verrou est appliqué par TestPulse : Extension Data ne porte aucune permission propre. Il évite une modification faite par accident ; il ne remplace pas les permissions d'Azure DevOps. Aucun scope n'est ajouté : TestPulse lit seulement qui administre le projet et ses équipes.</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Paramètres & imports" icon="settings" href="/fr/configuration/settings-and-import">Les réglages personnels et partagés.</Card>
+  <Card title="Permissions" icon="lock" href="/fr/security/permissions">Les scopes, et qui peut modifier les règles.</Card>
+  <Card title="Quality Gate — grade & GO/NO-GO" icon="shield-check" href="/fr/quality/quality-gate">Le barème qu'un projet ou un profil applique.</Card>
+</CardGroup>

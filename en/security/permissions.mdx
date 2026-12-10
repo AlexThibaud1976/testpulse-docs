@@ -43,6 +43,12 @@ A capture is uploaded to Azure DevOps **when you confirm it in the capture edito
 
 When a **promotion decision** is recorded and host reporting is enabled, TestPulse adds a tag and comment to the **host work item**. It does not change its state or assignee. Reporting is skipped if the form has unsaved changes and can be disabled at project level. See [Promotion decision](/en/exploratory/promotion-decision).
 
+## Project rules and team profiles
+
+Changing the [project rules](/en/configuration/project-rules) is reserved for **project administrators**; a **team administrator** changes the profile owned by their team when the project allows it. TestPulse reads two Azure DevOps rights to decide: the write right on the project, and the right to manage the members of the owner team. No scope is added for this.
+
+<Warning>This lock is applied by TestPulse. Extension Data carries no permission of its own, so the lock prevents a change made by accident; it does not replace Azure DevOps permissions.</Warning>
+
 ## Re-approving an updated extension
 
 When a release adds a scope, an organisation administrator must approve the extension's new permissions. A user cannot resolve this by changing TestPulse options. Ask the administrator to check the approval status.

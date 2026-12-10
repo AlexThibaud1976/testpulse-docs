@@ -6,6 +6,24 @@ icon: "clock"
 
 <Note>Recent releases are detailed on this page. Releases before 2.25.0 are summarised at the end; linked guides describe current behaviour.</Note>
 
+<Update label="v2.77.0" description="2026-12-10">
+
+**Project rules.** A **TestPulse** entry in **Project Settings → Extensions**, also reachable from **Settings → Project rules**, lets project administrators give each setting a scope: locked for the whole project, project default that a team profile can replace, or left to members. Thresholds and calculations, the traceability scope, the report form, the sign-off sheet, branding and the export sections can be imposed.
+
+**Team profiles.** A profile belongs to one team and applies to the test plans attached to it, never to a person. A team administrator changes their own team's profile only, when the project allows it, so a team never changes the settings of the others.
+
+**What members see.** An imposed value is read-only in Settings and shows its origin, **Imposed by the project** or **Profile: name**. Your personal value is kept and applies again when the rule is lifted.
+
+**Reports.** A report generated under project rules names the profile applied, or **Project default**, on screen and in the exports. When a report covers plans from different profiles, one calculation is made with the most severe value of each setting that differs, and a warning says so. A saved report is never recalculated.
+
+**Shared settings reserved for project administrators.** The quality scale, the bug source, the environment stages, the Cockpit setting and the requirement drift option are now changed by project administrators only, even in a project that sets no rule. The values in place are kept. Environment stages can differ per team through its profile.
+
+**Field labels per language.** A field of the report form keeps one label for both languages, or takes a French label and an English label, used by the form and by the PDF, HTML and Word exports.
+
+A project that sets no rule keeps the same personal settings screens and the same exports. No permission scope and no dependency is added; TestPulse reads who administers the project and its teams, and the lock is applied by TestPulse, not by Azure DevOps permissions. See [Project rules and team profiles](/en/configuration/project-rules).
+
+</Update>
+
 <Update label="v2.76.0" description="2026-12-09">
 
 **Several people per contact field.** **IT Contact**, **Business Contact**, **Tester in charge** and **Approver** each accept up to five people. Pick a result of the Azure DevOps identity search (three characters at least), or type a name, and press **Enter** to add it. Each person appears as a label you can remove on its own, and the names are saved and exported in the order entered. A sixth person, or one already in the field, is refused with a message.
