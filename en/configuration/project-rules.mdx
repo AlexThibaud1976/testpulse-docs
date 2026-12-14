@@ -31,7 +31,7 @@ Project administrators give each setting a scope:
 | **Project default** | The value applies unless a team profile replaces it. |
 | **Left to members** | Each member keeps their own value, as before. |
 
-These settings can be imposed: thresholds and calculations (green and orange thresholds, flaky test, regression alert, pass rate weighting), the traceability scope, the report form, the sign-off sheet, branding and the export sections. The report form is set as a block. **Use my current values** prefills a page with your own preferences without saving anything. Before saving, a confirmation lists the settings whose scope changes, and the overview keeps a journal of the most recent changes.
+These settings can be imposed: thresholds and calculations (green and orange thresholds, flaky test, regression alert, pass rate weighting), the traceability scope, the report form, the sign-off sheet, branding and the export sections, including the optional block of applied thresholds and quality. The report form is set as a block. **Use my current values** prefills a page with your own preferences without saving anything. Before saving, a confirmation lists the settings whose scope changes, and the overview keeps a journal of the most recent changes.
 
 <Note>The quality scale, the bug source, the environment stages, the Cockpit setting and the requirement drift option are shared by nature. They are changed by project administrators only, even in a project that sets no rule. A team profile can carry its own value for them unless the project locks them, except the requirement drift option, which stays at project level.</Note>
 
@@ -61,7 +61,7 @@ The report form, the checks of the Report screen, the on-screen report, the Tren
 
 ## Reports
 
-A report generated under project rules names the profile applied, or **Project default**, on screen and in the exports, and keeps the thresholds in force. A saved report is never recalculated.
+A report generated under project rules names the profile applied, or **Project default**, on screen and in the exports. Every report keeps the thresholds in force when it was generated, with or without project rules, and is displayed and exported with them. A saved report is never recalculated.
 
 When a report covers plans attached to different profiles, one calculation is made. For each setting that differs, the most severe value is kept when an order exists: the highest green and orange thresholds, the lowest flaky and regression thresholds, the most severe scale among Strict, Standard and Ramp-up. Otherwise the project default applies, and presentation follows the project default. A warning says so before generation, at the top of the report and on the cover of the exports.
 

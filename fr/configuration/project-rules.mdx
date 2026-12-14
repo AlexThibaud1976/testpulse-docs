@@ -31,7 +31,7 @@ Les administrateurs du projet donnent une portée à chaque réglage :
 | **Défaut du projet** | La valeur s'applique tant qu'un profil d'équipe ne la remplace pas. |
 | **Laissé aux membres** | Chaque membre garde sa propre valeur, comme avant. |
 
-Ces réglages peuvent être imposés : seuils et calculs (seuils vert et orange, test instable, alerte de régression, pondération du taux de réussite), périmètre de la traçabilité, formulaire du rapport, fiche de signature, marque et sections des exports. Le formulaire du rapport se règle en bloc. **Reprendre mes valeurs actuelles** pré-remplit une page avec vos propres préférences sans rien enregistrer. Avant l'enregistrement, une confirmation liste les réglages dont la portée change, et la vue d'ensemble tient un journal des dernières modifications.
+Ces réglages peuvent être imposés : seuils et calculs (seuils vert et orange, test instable, alerte de régression, pondération du taux de réussite), périmètre de la traçabilité, formulaire du rapport, fiche de signature, marque et sections des exports, y compris le bloc facultatif des seuils et de la qualité appliqués. Le formulaire du rapport se règle en bloc. **Reprendre mes valeurs actuelles** pré-remplit une page avec vos propres préférences sans rien enregistrer. Avant l'enregistrement, une confirmation liste les réglages dont la portée change, et la vue d'ensemble tient un journal des dernières modifications.
 
 <Note>Le barème qualité, la source des bugs, les environnements, le réglage du Cockpit et l'option de la dérive d'exigences sont partagés par nature. Ils ne sont modifiables que par les administrateurs du projet, même dans un projet qui ne pose aucune règle. Un profil d'équipe peut porter sa propre valeur pour eux tant que le projet ne les verrouille pas, sauf l'option de la dérive d'exigences, qui reste au niveau du projet.</Note>
 
@@ -61,7 +61,7 @@ Le formulaire du rapport, les contrôles de l'écran Rapport, le rapport à l'é
 
 ## Rapports
 
-Un rapport généré sous des règles de projet nomme le profil appliqué, ou **Défaut du projet**, à l'écran et dans les exports, et conserve les seuils en vigueur. Un rapport enregistré n'est jamais recalculé.
+Un rapport généré sous des règles de projet nomme le profil appliqué, ou **Défaut du projet**, à l'écran et dans les exports. Tout rapport conserve les seuils en vigueur à sa génération, avec ou sans règles de projet, et il est affiché et exporté avec eux. Un rapport enregistré n'est jamais recalculé.
 
 Quand un rapport porte sur des plans rattachés à des profils différents, un seul calcul est fait. Pour chaque réglage qui diffère, la valeur la plus sévère est retenue quand un ordre existe : les seuils vert et orange les plus hauts, les seuils de test instable et de régression les plus bas, le barème le plus sévère entre Strict, Standard et Montée en charge. Sinon le défaut du projet s'applique, et la présentation suit le défaut du projet. Un avertissement le signale avant la génération, en tête du rapport et sur la couverture des exports.
 

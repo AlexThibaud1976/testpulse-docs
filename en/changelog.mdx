@@ -6,6 +6,30 @@ icon: "clock"
 
 <Note>Recent releases are detailed on this page. Releases before 2.25.0 are summarised at the end; linked guides describe current behaviour.</Note>
 
+<Update label="v2.78.0" description="2026-12-14">
+
+**The quality scale and thresholds applied to the report, in the exports.** On request, the PDF, Word and HTML exports show a block titled **Thresholds and quality applied to this report**, next to the score: the quality scale (GO threshold, minimum coverage, pass rate and execution rate floors, blocking severities) and the thresholds and calculations (pass rate colours, flaky test threshold, bug source, how the pass rate is computed). In a GO / NO-GO review, the basis of the score is written in the document.
+
+**Two levels, and an optional Origin column.** **Compact**, the default, is two lines. **Detailed** is two tables of twelve rows, which add the weights, the grades, failure without defect and the manual decision. At the detailed level, an **Origin** column can say where each value came from: project rule, team profile, project default, personal value, default value, or several profiles.
+
+**How to turn it on.** Tick **Applied thresholds and quality (score page)** in **Settings → Export**. The block is off by default; project rules and team profiles can impose it with the other export sections. In the PDF it sits on the **Metrics summary** page, under the quality badge, so it needs that section. Word shows the block under its own title and still does not show the score. Excel and PowerPoint are unchanged.
+
+**Every new report keeps the settings of its generation.** A report now keeps its alert thresholds, how its pass rate is computed and the origin of each setting, with or without project rules, and it is displayed and exported with those thresholds. For a report generated earlier, a value that was not kept reads **not recorded**; the value in force today is never shown in its place.
+
+With the option unticked, exports keep the content they had. No permission scope, dependency or Azure DevOps request is added. See [export formats](/en/exports/formats) and [Quality Gate](/en/quality/quality-gate).
+
+</Update>
+
+<Update label="v2.77.1" description="2026-12-10">
+
+**Team profiles: the same detail as the project pages.** The page of a team profile groups its settings by family and gives each one its help sentence. Quality scoring is edited with the same editor as the project, and promotion stages are edited stage by stage. A setting that is inherited, locked by the project, or viewed without the right to change it shows its full value, greyed. **Use the project value** puts a setting back on the project value, and the page shows who last changed the profile and when.
+
+**Fixes.** An invalid promotion stage name in a profile is refused with a message instead of being dropped. The embedded help now says that the bug source is changed by project administrators only.
+
+See [Project rules and team profiles](/en/configuration/project-rules).
+
+</Update>
+
 <Update label="v2.77.0" description="2026-12-10">
 
 **Project rules.** A **TestPulse** entry in **Project Settings → Extensions**, also reachable from **Settings → Project rules**, lets project administrators give each setting a scope: locked for the whole project, project default that a team profile can replace, or left to members. Thresholds and calculations, the traceability scope, the report form, the sign-off sheet, branding and the export sections can be imposed.

@@ -68,6 +68,21 @@ Lorsque le rapport consolide **plusieurs plans de test**, deux onglets s'ajouten
 
 Une présentation de **cinq diapositives** : Couverture, KPIs, Résultats, Traçabilité, Bugs. La diapositive Bugs liste les **15 bugs les plus récents**.
 
+## Seuils et qualité appliqués au rapport
+
+PDF, Word et HTML peuvent afficher un bloc intitulé **Seuils et qualité appliqués à ce rapport** : le barème qualité et les seuils qui ont produit le score et le verdict. Le bloc est **désactivé par défaut** ; cochez **Seuils et qualité appliqués (page du score)** dans **Paramètres → Export**. Les règles du projet et les profils d'équipe peuvent l'imposer avec les autres sections des exports.
+
+- **Compact** (par défaut) — deux lignes : le barème avec son seuil GO, sa couverture minimale, ses planchers et ses sévérités bloquantes ; puis les couleurs du taux de réussite, le seuil de test instable, la source des bugs et le mode de calcul du taux de réussite.
+- **Détaillé** — deux tableaux de douze lignes, avec une colonne **Origine** facultative : règle du projet, profil d'équipe, défaut du projet, valeur personnelle, valeur par défaut, ou plusieurs profils.
+
+| Format | Où le bloc apparaît |
+| --- | --- |
+| **PDF** | Sur la page **Synthèse des métriques**, entre le badge qualité et les points de vigilance. Sans cette section, le PDF n'a ni badge ni bloc. |
+| **HTML** | Juste après le badge qualité. |
+| **Word** | Sous son propre titre de section. Word n'affiche pas le score. |
+
+<Note>Le bloc affiche les valeurs que le rapport a gardées à sa génération, jamais les valeurs du jour. Pour un rapport généré avant la 2.78.0, une valeur qui n'a pas été gardée se lit **non enregistré**. Excel et PowerPoint ne contiennent pas le bloc.</Note>
+
 ## Champs personnalisés et visibilité
 
 Les champs supplémentaires du formulaire sont repris dans la **page de garde PDF**, les informations du **HTML** et la couverture **Word**. Ils ne figurent pas dans Excel ou PowerPoint.

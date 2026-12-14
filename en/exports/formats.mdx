@@ -68,6 +68,21 @@ When the report consolidates **several test plans**, two more sheets are added: 
 
 A **five-slide** presentation: Cover, KPIs, Results, Traceability, Bugs. The Bugs slide lists the **15 most recent** bugs.
 
+## Thresholds and quality applied to the report
+
+PDF, Word and HTML can show a block titled **Thresholds and quality applied to this report**: the quality scale and the thresholds that produced the score and the verdict. The block is **off by default**; tick **Applied thresholds and quality (score page)** in **Settings → Export**. Project rules and team profiles can impose it with the other export sections.
+
+- **Compact** (default) — two lines: the scale with its GO threshold, minimum coverage, floors and blocking severities; then the pass rate colours, the flaky test threshold, the bug source and how the pass rate is computed.
+- **Detailed** — two tables of twelve rows, with an optional **Origin** column: project rule, team profile, project default, personal value, default value, or several profiles.
+
+| Format | Where the block appears |
+| --- | --- |
+| **PDF** | On the **Metrics summary** page, between the quality badge and the watch points. Without that section, the PDF has neither badge nor block. |
+| **HTML** | Right after the quality badge. |
+| **Word** | Under its own section title. Word does not show the score. |
+
+<Note>The block shows the values the report kept when it was generated, never the values in force today. For a report generated before 2.78.0, a value that was not kept reads **not recorded**. Excel and PowerPoint do not include the block.</Note>
+
 ## Custom fields and visibility
 
 Additional form fields appear on the **PDF cover**, in the **HTML** information section and on the **Word** cover. They are not included in Excel or PowerPoint.

@@ -59,7 +59,7 @@ The grade is determined by the highest threshold reached, then caps are applied;
 
 Each scale's GO threshold doubles as its **pass-rate floor** and its **execution-rate floor** — 0.85 Strict · 0.75 Standard · 0.65 Ramp-up — so there is no separate number to set.
 
-Tuning is **bounded** (GO threshold 50–95, a minimum coverage, component weights forced to sum to 100, A > B > C > D thresholds); any off-preset value becomes a **Custom** scale. The rules above apply using the selected scale's values. When interpreting a saved report, consult the scale captured in that report: changing the project setting does not rewrite its results.
+Tuning is **bounded** (GO threshold 50–95, a minimum coverage, component weights forced to sum to 100, A > B > C > D thresholds); any off-preset value becomes a **Custom** scale. The rules above apply using the selected scale's values. When interpreting a saved report, consult the scale captured in that report: changing the project setting does not rewrite its results. To write that scale and its thresholds in the exported document itself, turn on the **Applied thresholds and quality** block — see [Export formats](/en/exports/formats).
 
 <Note>If an older report has **no saved scale**, TestPulse uses the **Standard default**. It does not apply the current project profile to that report. A report with a saved scale continues to use that scale.</Note>
 

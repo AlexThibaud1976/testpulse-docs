@@ -6,6 +6,30 @@ icon: "clock"
 
 <Note>Les versions récentes sont détaillées sur cette page. Les versions antérieures à 2.25.0 sont résumées en fin de page ; les guides liés décrivent le fonctionnement actuel.</Note>
 
+<Update label="v2.78.0" description="2026-12-14">
+
+**Le barème et les seuils appliqués au rapport, dans les exports.** Sur demande, les exports PDF, Word et HTML affichent un bloc intitulé **Seuils et qualité appliqués à ce rapport**, à côté du score : le barème qualité (seuil GO, couverture minimale, planchers de taux de réussite et d'exécution, sévérités bloquantes) et les seuils et calculs (couleurs du taux de réussite, seuil de test instable, source des bugs, mode de calcul du taux de réussite). En comité GO / NO-GO, la base du score est écrite dans le document.
+
+**Deux niveaux, et une colonne Origine facultative.** **Compact**, le niveau par défaut, tient en deux lignes. **Détaillé** présente deux tableaux de douze lignes, qui ajoutent les poids, les notes, l'échec sans défaut et la décision manuelle. Au niveau détaillé, une colonne **Origine** peut dire d'où vient chaque valeur : règle du projet, profil d'équipe, défaut du projet, valeur personnelle, valeur par défaut, ou plusieurs profils.
+
+**Comment l'activer.** Cochez **Seuils et qualité appliqués (page du score)** dans **Paramètres → Export**. Le bloc est désactivé par défaut ; les règles du projet et les profils d'équipe peuvent l'imposer avec les autres sections des exports. Dans le PDF, il se place sur la page **Synthèse des métriques**, sous le badge qualité : il demande donc cette section. Word affiche le bloc sous son propre titre et n'affiche toujours pas le score. Excel et PowerPoint ne changent pas.
+
+**Tout nouveau rapport garde les réglages de sa génération.** Un rapport garde désormais ses seuils d'alerte, le mode de calcul de son taux de réussite et l'origine de chaque réglage, avec ou sans règles de projet, et il est affiché et exporté avec ces seuils. Pour un rapport généré auparavant, une valeur qui n'a pas été gardée se lit **non enregistré** ; la valeur du jour n'est jamais affichée à sa place.
+
+Option décochée, les exports gardent le contenu qu'ils avaient. Aucun scope, aucune dépendance ni aucune requête Azure DevOps n'est ajouté. Voir les [formats d'export](/fr/exports/formats) et le [Quality Gate](/fr/quality/quality-gate).
+
+</Update>
+
+<Update label="v2.77.1" description="2026-12-10">
+
+**Profils d'équipe : le même détail que les pages du projet.** La page d'un profil d'équipe regroupe ses réglages par famille et donne à chacun sa phrase d'aide. Le barème qualité se règle avec le même éditeur que le projet, et les paliers de promotion se règlent palier par palier. Un réglage hérité, verrouillé par le projet, ou consulté sans le droit de le modifier affiche sa valeur complète, grisée. **Reprendre la valeur du projet** remet un réglage sur la valeur du projet, et la page indique qui a modifié le profil en dernier, et quand.
+
+**Corrections.** Un nom de palier de promotion invalide dans un profil est refusé avec un message, au lieu d'être écarté sans rien dire. L'aide embarquée précise désormais que la source des bugs n'est modifiable que par les administrateurs du projet.
+
+Voir [Règles du projet et profils d'équipe](/fr/configuration/project-rules).
+
+</Update>
+
 <Update label="v2.77.0" description="2026-12-10">
 
 **Règles du projet.** Une entrée **TestPulse** dans **Project Settings → Extensions**, accessible aussi par **Paramètres → Règles du projet**, permet aux administrateurs du projet de donner une portée à chaque réglage : verrouillé pour tout le projet, défaut du projet qu'un profil d'équipe peut remplacer, ou laissé aux membres. Les seuils et calculs, le périmètre de la traçabilité, le formulaire du rapport, la fiche de signature, la marque et les sections des exports peuvent être imposés.
