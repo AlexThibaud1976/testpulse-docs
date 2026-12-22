@@ -6,9 +6,11 @@ icon: "folder-tree"
 
 Azure DevOps range un cas de test dans une suite, dans un plan. Il n'existe aucun endroit libre pour *organiser* vos cas comme vous les pensez, aucun moyen simple de retrouver un cas, et un cas lié à rien est de fait invisible. L'onglet **Repository** comble ce manque : une arborescence de dossiers pour organiser et retrouver vos cas de test, façon Xray pour Jira — l'organisation est sauvegardée dans Extension Data, sans changer le contenu des cas.
 
-<Frame caption="Le Repository s''ouvre sur la vue Hygiène, avant toute analyse.">
-  <img src="/images/fr/repository-hygiene.png" alt="Onglet Repository sur la vue Hygiène avant analyse" />
-</Frame>
+## S'ouvre tout de suite, même sur plusieurs milliers de cas
+
+Pour afficher l'arbre, le Repository lit quatre champs par cas de test — identifiant, titre, tags et zone — et les garde dans un cache personnel. La première ouverture prend quelques secondes ; les suivantes affichent l'arbre tout de suite. Une ligne d'état, à côté de **Actualiser**, dit ensuite ce qui est vérifié en arrière-plan : les cas créés, supprimés ou modifiés depuis la dernière vérification. **Actualiser** relit toute la liste quand vous le souhaitez.
+
+Les étapes et les descriptions ne sont pas lues pour afficher l'arbre. Elles ne sont lues que par le [Health Check](/fr/test-repository/health-check), une fois pour tout le projet.
 
 ## Une arborescence de références, pas une copie
 
@@ -34,11 +36,12 @@ Une vue dédiée fait remonter les **orphelins** : les cas de test qui existent 
 
 ## Lecture seule par conception
 
-L'organisation décrite sur cette page ne modifie pas les cas, suites, plans ou résultats Azure DevOps. Les dossiers, références et caches sont cependant **sauvegardés dans Extension Data**. Elle ne demande aucun nouveau scope d'écriture sur les tests. Le Repository lit une fois les cas de test du projet et réutilise des primitives que TestPulse possédait déjà. Si une lecture échoue réellement, vous obtenez une **bannière d'erreur avec le message réel** — une panne n'est jamais déguisée en projet vide.
+L'organisation décrite sur cette page ne modifie pas les cas, suites, plans ou résultats Azure DevOps. Les dossiers, références et caches sont cependant **sauvegardés dans Extension Data**. Elle ne demande aucun nouveau scope d'écriture sur les tests. Le Repository lit la liste des cas de test du projet, la tient à jour en arrière-plan, et réutilise des primitives que TestPulse possédait déjà. Si une lecture échoue réellement, vous obtenez une **bannière d'erreur avec le message réel** — une panne n'est jamais déguisée en projet vide.
 
 ## Voir aussi
 
 <CardGroup cols={2}>
+  <Card title="Health Check" icon="heart-pulse" href="/fr/test-repository/health-check">Quasi-doublons, coquilles vides, images lourdes : l'état de votre référentiel.</Card>
   <Card title="Organiser à grande échelle" icon="layers" href="/fr/test-repository/organize">Amorçage, opérations de masse, vue plate et ordre manuel.</Card>
   <Card title="Générer un plan depuis un dossier" icon="square-pen" href="/fr/test-repository/generate-a-plan">Transformez un dossier en plan ADO réel.</Card>
   <Card title="Lecture seule par conception" icon="lock" href="/fr/concepts/read-only">Pourquoi TestPulse lit d'abord.</Card>

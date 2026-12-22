@@ -1,0 +1,66 @@
+---
+title: "Health Check — the state of your repository"
+description: "A read-only diagnostic of your test cases: near-duplicates, empty shells, dead references, heavy images in steps. Analysed once, shared with the whole project."
+icon: "heart-pulse"
+---
+
+A test repository ages badly, and nothing in Azure DevOps says so: cases duplicated by teams that did not talk to each other, cases created and never written, steps weighed down by pasted screenshots. The **Health Check** view of the Repository surfaces these situations. They are indicators to review, never a verdict — you decide what to do with them, and TestPulse changes nothing for you.
+
+<Note>Before version 2.79.0 this view was called **Hygiene**. Only the name changed: the five findings that existed give the same results as before.</Note>
+
+## Open the view, the findings are there
+
+Click **HEALTH CHECK** next to the tree and flat view buttons. There is no analysis to launch: the findings are computed when the view opens, in two sections.
+
+| Section | Finding | What it lists |
+|---|---|---|
+| **Repository structure** | **Dead references** | Cases filed in a folder that no longer exist in the project. |
+| | **Empty folders** | Folders with no case, directly or in any subfolder. |
+| **Case content** | **Near-duplicate cases** | Cases with the same title and the same steps, once both are normalised. |
+| | **Same title, different steps** | Cases that share a title but not their steps, and are not already counted as duplicates. |
+| | **Empty shells** | Cases with no written step and no description. |
+| | **Heavy images in steps** | Cases whose steps field exceeds 100,000 characters, most often because of pasted screenshots. Heaviest first. |
+
+Each finding shows its count and its detection criterion. **To review** opens the list of cases, each one a link to Azure DevOps; **View in flat view** filters the flat view on the finding; **Export all** produces an Excel workbook named `TestPulse_HealthCheck_…`, with one sheet per finding and a summary that says who analysed the content, and when.
+
+## Why heavy images matter
+
+Screenshots pasted into steps are stored inside the test case itself. On a project of 8,000 cases, they accounted for almost all of the 130 MB the Repository used to read at every opening. They are also what Azure DevOps has to load each time someone opens the case. This finding tells you which cases carry them, so you can move the images to attachments if you choose to.
+
+## Analysed once, shared with the whole project
+
+The findings on case content need the steps and the description of every case. That reading is heavy, so TestPulse does it **once** and shares the result with the project.
+
+- **The first person** who opens the Repository prepares the Health Check for everyone. The analysis starts by itself as soon as the tree is shown, and never blocks it: the tree, the flat view, drag and drop and plan generation stay usable.
+- **From 200 cases to analyse**, a banner above the tree shows the progress. Below that, a status line is enough.
+- **Leaving the Repository** only pauses the preparation: what is already saved is kept, and it resumes where it stopped.
+- **The people who come next** only re-read the cases that changed since the analysis.
+
+While content is being analysed, the four content findings read **in progress**. They never show a partial total. If some cases could not be read, the view says how many, and they are tried again at the next opening.
+
+## What is kept, and what is not
+
+For each test case, the shared analysis keeps an id, a revision, a fingerprint, the number of written steps, whether the description and the steps are empty, and the size of the steps field.
+
+It keeps **no title, no tag, no area and no text** of any step or description. It is saved in the extension's own space in Azure DevOps, at project level, like the folder tree.
+
+A member only sees findings on the cases Azure DevOps lets them read, even when the shared analysis covers more cases.
+
+If the analysis cannot be shared, it stays valid for your session and the view says so; it is done again the next time you open the Repository.
+
+## Plan analysis
+
+Two more findings look at your plans: **Planned, never executed** and **Inert configurations and suites**. They read plans, suites and results, which can take a while on a large repository, so they keep their own button: **Run tier 2**.
+
+## Read-only
+
+The Health Check modifies nothing in Azure DevOps: no test case, no suite, no plan, no result. It adds no permission scope.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Repository overview" icon="folder-tree" href="/en/test-repository/overview">The concept, Unfiled, search and "used in".</Card>
+  <Card title="Organize at scale" icon="layers" href="/en/test-repository/organize">Auto-seed, bulk operations, flat view and manual ordering.</Card>
+  <Card title="Read-only by design" icon="lock" href="/en/concepts/read-only">What TestPulse reads, saves and writes.</Card>
+  <Card title="Privacy" icon="shield" href="/en/security/privacy">Where your data is stored.</Card>
+</CardGroup>

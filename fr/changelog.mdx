@@ -6,6 +6,22 @@ icon: "clock"
 
 <Note>Les versions récentes sont détaillées sur cette page. Les versions antérieures à 2.25.0 sont résumées en fin de page ; les guides liés décrivent le fonctionnement actuel.</Note>
 
+<Update label="v2.79.0" description="2026-12-22">
+
+**Le Repository s'ouvre tout de suite, même sur plusieurs milliers de cas.** Ouvrir le Repository relisait tous les cas de test du projet avec tous leurs champs, à chaque fois : environ 100 secondes sur un projet de 8 000 cas dont les étapes portent des captures d'écran collées. Il ne lit plus que les quatre champs que l'arbre affiche, garde un cache réellement écrit, et affiche l'arbre tout de suite les fois suivantes. Une ligne d'état, à côté de **Actualiser**, dit ce qui est vérifié en arrière-plan : les cas créés, supprimés ou modifiés depuis la dernière vérification.
+
+**Hygiène devient Health Check, partagé avec tout le projet.** La vue de diagnostic du Repository s'appelle désormais **Health Check**, en français comme en anglais. Le contenu des cas est analysé une fois, en arrière-plan, et partagé au niveau du projet : la première personne qui ouvre le Repository le prépare pour tout le monde, et les suivantes ne relisent que les cas qui ont changé. À partir de 200 cas à analyser, un bandeau montre la progression ; l'arbre reste utilisable, et quitter le Repository met seulement la préparation en pause.
+
+**Des constats sans bouton de lancement.** Ouvrez la vue, les constats sont là, en deux sections : **Structure du référentiel** (références mortes, dossiers vides) et **Contenu des cas** (cas quasi-doublons, même titre et étapes différentes, coquilles vides, images lourdes dans les étapes). Tant que le contenu est en cours d'analyse, ses constats affichent **en cours**, jamais un total partiel. Les cinq constats existants donnent les mêmes résultats qu'avant ; l'analyse des plans garde son bouton.
+
+**Nouveau constat : Images lourdes dans les étapes.** Un cas dont le champ des étapes dépasse 100 000 caractères, le plus souvent à cause de captures d'écran collées, est listé, le plus lourd en premier. L'export Excel gagne son onglet, et sa synthèse dit qui a analysé le contenu.
+
+**Ce que garde l'analyse partagée.** Pour chaque cas : un identifiant, une révision, une empreinte, un nombre d'étapes et une taille. Jamais un titre, une étape ou une description. Un membre ne voit de constat que sur les cas qu'Azure DevOps lui laisse lire.
+
+Dans le score qualité, **Hygiène des défauts** devient **Santé des défauts** ; son calcul ne change pas. Aucun scope, aucune dépendance ni aucune route Azure DevOps n'est ajouté. Voir le [Health Check](/fr/test-repository/health-check) et la [vue d'ensemble du Repository](/fr/test-repository/overview).
+
+</Update>
+
 <Update label="v2.78.0" description="2026-12-14">
 
 **Le barème et les seuils appliqués au rapport, dans les exports.** Sur demande, les exports PDF, Word et HTML affichent un bloc intitulé **Seuils et qualité appliqués à ce rapport**, à côté du score : le barème qualité (seuil GO, couverture minimale, planchers de taux de réussite et d'exécution, sévérités bloquantes) et les seuils et calculs (couleurs du taux de réussite, seuil de test instable, source des bugs, mode de calcul du taux de réussite). En comité GO / NO-GO, la base du score est écrite dans le document.

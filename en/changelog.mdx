@@ -6,6 +6,22 @@ icon: "clock"
 
 <Note>Recent releases are detailed on this page. Releases before 2.25.0 are summarised at the end; linked guides describe current behaviour.</Note>
 
+<Update label="v2.79.0" description="2026-12-22">
+
+**The Repository opens at once, even with thousands of cases.** Opening the Repository used to read every test case of the project with all its fields, every time: about 100 seconds on a project of 8,000 cases whose steps carry pasted screenshots. It now reads only the four fields the tree shows, keeps a cache that is really written, and shows the tree at once the next times. A status line next to **Refresh** says what is checked in the background: the cases created, deleted or modified since the last check.
+
+**Hygiene becomes Health Check, shared with the whole project.** The diagnostic view of the Repository is now called **Health Check**, in English and in French. The content of the cases is analysed once, in the background, and shared at project level: the first person who opens the Repository prepares it for everyone, and the next ones only re-read the cases that changed. From 200 cases to analyse, a banner shows the progress; the tree stays usable, and leaving the Repository only pauses the preparation.
+
+**Findings without a launch button.** Open the view and the findings are there, in two sections: **Repository structure** (dead references, empty folders) and **Case content** (near-duplicate cases, same title with different steps, empty shells, heavy images in steps). While content is being analysed, its findings read **in progress**, never a partial total. The five existing findings give the same results as before; the plan analysis keeps its button.
+
+**New finding: Heavy images in steps.** A case whose steps field exceeds 100,000 characters, most often because of pasted screenshots, is listed, heaviest first. The Excel export gains its sheet, and its summary says who analysed the content.
+
+**What the shared analysis keeps.** For each case: an id, a revision, a fingerprint, a number of steps and a size. Never a title, a step or a description. A member only sees findings on the cases Azure DevOps lets them read.
+
+In the quality score, **Defect hygiene** is renamed **Defect health**; its calculation does not change. No permission scope, dependency or Azure DevOps route is added. See the [Health Check](/en/test-repository/health-check) and the [Repository overview](/en/test-repository/overview).
+
+</Update>
+
 <Update label="v2.78.0" description="2026-12-14">
 
 **The quality scale and thresholds applied to the report, in the exports.** On request, the PDF, Word and HTML exports show a block titled **Thresholds and quality applied to this report**, next to the score: the quality scale (GO threshold, minimum coverage, pass rate and execution rate floors, blocking severities) and the thresholds and calculations (pass rate colours, flaky test threshold, bug source, how the pass rate is computed). In a GO / NO-GO review, the basis of the score is written in the document.

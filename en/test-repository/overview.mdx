@@ -6,9 +6,11 @@ icon: "folder-tree"
 
 Azure DevOps stores a test case inside a suite, inside a plan. There is no free place to *organize* your cases the way you think about them, no easy way to find a case again, and a case linked to nothing is effectively invisible. The **Repository** tab fills that gap: a folder tree to organize and retrieve your test cases, the way Xray does for Jira — its organisation is saved in Extension Data without changing case content.
 
-<Frame caption="The Repository opens on the Hygiene view, before any analysis is run.">
-  <img src="/images/en/repository-hygiene.png" alt="Test Repository tab on the Hygiene view before analysis" />
-</Frame>
+## Opens at once, even with thousands of cases
+
+To show the tree, the Repository reads four fields per test case — id, title, tags and area — and keeps them in a personal cache. The first opening takes a few seconds; the next ones show the tree at once. A status line next to **Refresh** then says what is checked in the background: the cases created, deleted or modified since the last check. **Refresh** re-reads the whole list whenever you want.
+
+Steps and descriptions are not read to show the tree. They are only read by the [Health Check](/en/test-repository/health-check), once for the whole project.
 
 ## A tree of references, not a copy
 
@@ -34,11 +36,12 @@ A dedicated view surfaces **orphans**: test cases that exist in the project but 
 
 ## Read-only by design
 
-The organisation described on this page does not modify Azure DevOps cases, suites, plans or results. Folders, references and caches are nevertheless **saved in Extension Data**. It requires no new test write scope. The Repository reads the project's test cases once and reuses primitives TestPulse already had. If a read genuinely fails, you get an **error banner with the real message** — a failure is never disguised as an empty project.
+The organisation described on this page does not modify Azure DevOps cases, suites, plans or results. Folders, references and caches are nevertheless **saved in Extension Data**. It requires no new test write scope. The Repository reads the list of the project's test cases, keeps it up to date in the background, and reuses primitives TestPulse already had. If a read genuinely fails, you get an **error banner with the real message** — a failure is never disguised as an empty project.
 
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Health Check" icon="heart-pulse" href="/en/test-repository/health-check">Near-duplicates, empty shells, heavy images: the state of your repository.</Card>
   <Card title="Organize at scale" icon="layers" href="/en/test-repository/organize">Auto-seed, bulk operations, flat view and manual ordering.</Card>
   <Card title="Generate a plan from a folder" icon="square-pen" href="/en/test-repository/generate-a-plan">Turn a folder into a real ADO plan.</Card>
   <Card title="Read-only by design" icon="lock" href="/en/concepts/read-only">Why TestPulse reads first.</Card>

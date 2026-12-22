@@ -1,0 +1,66 @@
+---
+title: "Health Check — l'état de votre référentiel"
+description: "Un diagnostic en lecture seule de vos cas de test : quasi-doublons, coquilles vides, références mortes, images lourdes dans les étapes. Analysé une fois, partagé avec tout le projet."
+icon: "heart-pulse"
+---
+
+Un référentiel de test vieillit mal, et rien dans Azure DevOps ne le dit : des cas dupliqués par des équipes qui ne se parlaient pas, des cas créés puis jamais rédigés, des étapes alourdies par des captures d'écran collées. La vue **Health Check** du Repository fait remonter ces situations. Ce sont des indicateurs à examiner, jamais un verdict — c'est vous qui décidez quoi en faire, et TestPulse ne modifie rien à votre place.
+
+<Note>Avant la version 2.79.0, cette vue s'appelait **Hygiène**. Seul le nom a changé : les cinq constats qui existaient donnent les mêmes résultats qu'avant.</Note>
+
+## Ouvrez la vue, les constats sont là
+
+Cliquez sur **HEALTH CHECK**, à côté des boutons de la vue arbre et de la vue plate. Il n'y a pas d'analyse à lancer : les constats sont calculés à l'ouverture de la vue, en deux sections.
+
+| Section | Constat | Ce qu'il liste |
+|---|---|---|
+| **Structure du référentiel** | **Références mortes** | Les cas rangés dans un dossier qui n'existent plus dans le projet. |
+| | **Dossiers vides** | Les dossiers sans aucun cas, directement ou dans un sous-dossier. |
+| **Contenu des cas** | **Cas quasi-doublons** | Les cas au même titre et aux mêmes étapes, une fois les deux normalisés. |
+| | **Même titre, étapes différentes** | Les cas qui partagent un titre mais pas leurs étapes, et ne sont pas déjà comptés en doublons. |
+| | **Coquilles vides** | Les cas sans étape rédigée ni description. |
+| | **Images lourdes dans les étapes** | Les cas dont le champ des étapes dépasse 100 000 caractères, le plus souvent à cause de captures d'écran collées. Le plus lourd en premier. |
+
+Chaque constat affiche son compteur et son critère de détection. **À revoir** ouvre la liste des cas, chacun étant un lien vers Azure DevOps ; **Voir dans la vue plate** filtre la vue plate sur le constat ; **Exporter tout** produit un classeur Excel nommé `TestPulse_HealthCheck_…`, avec un onglet par constat et une synthèse qui dit qui a analysé le contenu, et quand.
+
+## Pourquoi les images lourdes comptent
+
+Les captures d'écran collées dans les étapes sont stockées dans le cas de test lui-même. Sur un projet de 8 000 cas, elles représentaient la quasi-totalité des 130 Mo que le Repository relisait à chaque ouverture. Ce sont aussi elles qu'Azure DevOps doit charger chaque fois que quelqu'un ouvre le cas. Ce constat vous dit quels cas les portent, pour que vous puissiez déplacer les images en pièces jointes si vous le souhaitez.
+
+## Analysé une fois, partagé avec tout le projet
+
+Les constats sur le contenu des cas demandent les étapes et la description de chaque cas. Cette lecture est lourde : TestPulse la fait donc **une fois** et partage le résultat avec le projet.
+
+- **La première personne** qui ouvre le Repository prépare le Health Check pour tout le monde. L'analyse démarre seule dès que l'arbre est affiché, et ne le bloque jamais : l'arbre, la vue plate, le glisser-déposer et la génération de plan restent utilisables.
+- **À partir de 200 cas à analyser**, un bandeau au-dessus de l'arbre montre la progression. En dessous, une ligne d'état suffit.
+- **Quitter le Repository** met seulement la préparation en pause : ce qui est déjà enregistré est conservé, et elle reprend où elle s'est arrêtée.
+- **Les personnes suivantes** ne relisent que les cas qui ont changé depuis l'analyse.
+
+Tant que le contenu est en cours d'analyse, les quatre constats de contenu affichent **en cours**. Ils n'affichent jamais un total partiel. Si certains cas n'ont pas pu être lus, la vue dit combien, et ils sont retentés à la prochaine ouverture.
+
+## Ce qui est gardé, et ce qui ne l'est pas
+
+Pour chaque cas de test, l'analyse partagée garde un identifiant, une révision, une empreinte, le nombre d'étapes rédigées, le fait que la description et les étapes soient vides ou non, et la taille du champ des étapes.
+
+Elle ne garde **aucun titre, aucun tag, aucune zone et aucun texte** d'étape ou de description. Elle est enregistrée dans l'espace propre à l'extension dans Azure DevOps, au niveau du projet, comme l'arbre des dossiers.
+
+Un membre ne voit de constat que sur les cas qu'Azure DevOps lui laisse lire, même quand l'analyse partagée couvre davantage de cas.
+
+Si l'analyse ne peut pas être partagée, elle reste valable pour votre session et la vue le dit ; elle est refaite à la prochaine ouverture du Repository.
+
+## Analyse des plans
+
+Deux autres constats regardent vos plans : **Planifiés jamais exécutés** et **Configurations et suites inertes**. Ils lisent les plans, les suites et les résultats, ce qui peut prendre du temps sur un référentiel volumineux : ils gardent donc leur propre bouton, **Lancer le palier 2**.
+
+## Lecture seule
+
+Le Health Check ne modifie rien dans Azure DevOps : ni cas de test, ni suite, ni plan, ni résultat. Il n'ajoute aucun scope de permission.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Vue d'ensemble du Repository" icon="folder-tree" href="/fr/test-repository/overview">Le concept, Non classés, recherche et « utilisé dans ».</Card>
+  <Card title="Organiser à grande échelle" icon="layers" href="/fr/test-repository/organize">Amorçage, opérations de masse, vue plate et ordre manuel.</Card>
+  <Card title="Lecture seule par conception" icon="lock" href="/fr/concepts/read-only">Ce que TestPulse lit, enregistre et écrit.</Card>
+  <Card title="Confidentialité" icon="shield" href="/fr/security/privacy">Où vos données sont stockées.</Card>
+</CardGroup>
