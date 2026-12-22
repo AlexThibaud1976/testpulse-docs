@@ -18,9 +18,20 @@ L'amorçage est **strictement additif** : les dossiers existants sont réutilis�
 
 <Note>L'amorçage n'écrase jamais votre travail. Il ne fait qu'*ajouter* des dossiers et ranger les cas *non classés* — votre organisation manuelle est préservée.</Note>
 
+## Longues listes : 200 cas à la fois
+
+Une liste dessine **200 cas**, puis 200 de plus à la demande. Cela vaut pour un dossier, *Non classés*, un résultat de recherche, *Non planifiés* et la vue plate, y compris filtrée depuis un constat du Health Check.
+
+- Dès que des cas ne sont pas dessinés, un **pied de liste** indique *200 sur 9000 affichés* et porte le bouton **Afficher les 200 suivants**, ou ce qui reste.
+- Arriver en bas de la liste dessine les cas suivants sans clic quand le navigateur le permet. Le bouton fonctionne toujours, à la souris comme au clavier.
+- Changer de dossier, de vue, de recherche ou de filtre de constat fait repartir la liste à 200 cas. Ranger, retirer, réordonner ou cocher un cas ne le fait pas.
+- Une liste de 200 cas ou moins n'a pas de pied.
+
+<Note>Faire défiler plusieurs milliers de cas finit par tous les dessiner, et la liste ralentit de nouveau : sur une liste aussi longue, cherchez plutôt que de défiler. La recherche du navigateur (Ctrl+F) ne trouve que les cas dessinés ; la recherche du Repository porte sur tous les cas du projet.</Note>
+
 ## Opérations de masse
 
-Cochez les cas par ligne pour bâtir une sélection qui **survit au défilement** et se remet à zéro au changement de dossier ou de filtre. **« Tout sélectionner »** est borné aux **résultats filtrés visibles** — jamais l'univers entier — pour que vous sachiez toujours exactement ce sur quoi vous agissez. Affectez ou retirez un lot entier en une **seule écriture atomique**, avec un compte-rendu exact ensuite (affectés / déplacés / inchangés).
+Cochez les cas par ligne pour bâtir une sélection qui **survit au défilement** et se remet à zéro au changement de dossier ou de filtre. **« Tout sélectionner »** porte sur **tous les cas du dossier ou du résultat de recherche courant**, y compris ceux que la liste n'a pas encore dessinés — jamais l'univers entier — et le compteur dit combien, pour que vous sachiez toujours exactement ce sur quoi vous agissez. Affectez ou retirez un lot entier en une **seule écriture atomique**, avec un compte-rendu exact ensuite (affectés / déplacés / inchangés).
 
 ## Lisibilité : compteurs, vue plate, avertissements de noms
 

@@ -18,9 +18,20 @@ Seeding is **strictly additive**: existing folders are reused by name, never ren
 
 <Note>Seeding never overwrites your work. It only ever *adds* folders and files *unfiled* cases — your manual organization is safe.</Note>
 
+## Long lists: 200 cases at a time
+
+A list draws **200 cases**, then 200 more on request. This applies to a folder, *Unclassified*, a search result, *Not in any plan* and the flat view, including when it is filtered from a Health Check finding.
+
+- As soon as some cases are not drawn, a **footer** under the list reads *200 of 9000 shown* and carries the button **Show the next 200**, or what remains.
+- Reaching the bottom of the list draws the next cases without a click when the browser allows it. The button always works, with the mouse and with the keyboard.
+- Changing folder, view, search or finding filter starts the list again at 200 cases. Filing, removing, reordering or ticking a case does not.
+- A list of 200 cases or fewer has no footer.
+
+<Note>Scrolling through several thousand cases ends up drawing them all, and the list slows down again: on a list that long, search rather than scroll. The browser search (Ctrl+F) only finds the cases that are drawn; the Repository search covers every case of the project.</Note>
+
 ## Bulk operations
 
-Tick cases by row to build a selection that **survives scrolling** and resets when you change folder or filter. **"Select all"** is bounded to the **visible, filtered results** — never the entire universe — so you always know exactly what you are acting on. Assign or remove a whole batch in a **single atomic write**, with an exact report afterwards (assigned / moved / unchanged).
+Tick cases by row to build a selection that **survives scrolling** and resets when you change folder or filter. **"Select all"** covers **every case of the current folder or search result**, including the cases the list has not drawn yet — never the entire universe — and the counter says how many, so you always know exactly what you are acting on. Assign or remove a whole batch in a **single atomic write**, with an exact report afterwards (assigned / moved / unchanged).
 
 ## Readability: counts, flat view, name warnings
 

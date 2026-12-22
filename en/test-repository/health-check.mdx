@@ -18,10 +18,22 @@ Click **HEALTH CHECK** next to the tree and flat view buttons. There is no analy
 | | **Empty folders** | Folders with no case, directly or in any subfolder. |
 | **Case content** | **Near-duplicate cases** | Cases with the same title and the same steps, once both are normalised. |
 | | **Same title, different steps** | Cases that share a title but not their steps, and are not already counted as duplicates. |
-| | **Empty shells** | Cases with no written step and no description. |
+| | **Empty shells** | Cases with no written step and no description. A call to a shared step counts as a written step. |
 | | **Heavy images in steps** | Cases whose steps field exceeds 100,000 characters, most often because of pasted screenshots. Heaviest first. |
 
 Each finding shows its count and its detection criterion. **To review** opens the list of cases, each one a link to Azure DevOps; **View in flat view** filters the flat view on the finding; **Export all** produces an Excel workbook named `TestPulse_HealthCheck_…`, with one sheet per finding and a summary that says who analysed the content, and when.
+
+## Shared steps
+
+A call to a shared step counts as **one written step**, and the identifier of the shared step is part of what is compared.
+
+- A case made only of shared steps is not an empty shell.
+- Two cases with the same title that call **different** shared steps are listed under **Same title, different steps**.
+- Two cases with the same title, the same own steps and the same shared steps are near-duplicates.
+
+The text of a shared step is not read: two different shared steps with the same text are seen as different, and the position of shared steps among the own steps of a case is not compared.
+
+<Note>Shared steps are counted since version 2.79.1. The first time the Repository was opened after that update, the content of the project was analysed again, once.</Note>
 
 ## Why heavy images matter
 

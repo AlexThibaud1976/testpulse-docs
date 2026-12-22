@@ -6,6 +6,30 @@ icon: "clock"
 
 <Note>Recent releases are detailed on this page. Releases before 2.25.0 are summarised at the end; linked guides describe current behaviour.</Note>
 
+<Update label="v2.80.0" description="2026-12-22">
+
+**Repository lists show at once, 200 cases at a time.** A folder, *Unclassified*, a search result, *Not in any plan* and the flat view — including when it is filtered from a Health Check finding — draw 200 cases, then 200 more on request. On a project of 9,000 cases, opening a folder or typing a search made you wait about ten seconds, because the list drew every case at once. A list now shows at once, whatever the number of cases.
+
+**A footer says what is not shown.** As soon as some cases are not drawn, a footer under the list reads *200 of 9000 shown* and carries a button, **Show the next 200**, or what remains. Reaching the bottom of the list draws the next cases without a click when the browser allows it; the button always works, with the mouse and with the keyboard. A list of 200 cases or fewer looks exactly as before, with no footer.
+
+**Search never delays typing.** Each character appears at once in the search field; the list follows when typing pauses. The result is the same as before: title, id or tag, case- and accent-insensitive, across the whole project.
+
+**Actions still cover the whole list.** *Select all* selects every case of the folder or of the result, drawn or not. Sorting, ranks, bulk actions and drag and drop are unchanged. Changing folder, view, search or finding filter starts the list again at 200 cases.
+
+Two limits to know: scrolling through several thousand cases ends up drawing them all, and the browser search (Ctrl+F) only finds the cases that are drawn, while the Repository search covers every case of the project. No permission scope, dependency or Azure DevOps route is added. See [Organize at scale](/en/test-repository/organize).
+
+</Update>
+
+<Update label="v2.79.1" description="2026-12-22">
+
+**Health Check: the screen no longer freezes while the content is analysed.** On a project of about 8,000 cases, the first analysis took 22 minutes during which the Repository did not respond, although reading the content takes less than a minute. Each batch of analysed cases redrew the whole Repository. The progress is now drawn on its own: the tree stays usable, and content findings still appear in one go at the end, never a partial total.
+
+**Health Check: a shared step counts as a step.** A case made only of shared steps was listed among **Empty shells**, and two cases with the same title that call different shared steps were listed as **Near-duplicate cases**. Each call to a shared step now counts as one written step, and its identifier is part of what is compared. The text of a shared step is not read: two different shared steps with the same text are seen as different.
+
+**The project is analysed again, once.** The first time the Repository is opened after the update, the content of every case is analysed again, automatically. The analysis made by 2.79.0 is not reused. See the [Health Check](/en/test-repository/health-check).
+
+</Update>
+
 <Update label="v2.79.0" description="2026-12-22">
 
 **The Repository opens at once, even with thousands of cases.** Opening the Repository used to read every test case of the project with all its fields, every time: about 100 seconds on a project of 8,000 cases whose steps carry pasted screenshots. It now reads only the four fields the tree shows, keeps a cache that is really written, and shows the tree at once the next times. A status line next to **Refresh** says what is checked in the background: the cases created, deleted or modified since the last check.

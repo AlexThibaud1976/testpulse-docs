@@ -18,10 +18,22 @@ Cliquez sur **HEALTH CHECK**, à côté des boutons de la vue arbre et de la vue
 | | **Dossiers vides** | Les dossiers sans aucun cas, directement ou dans un sous-dossier. |
 | **Contenu des cas** | **Cas quasi-doublons** | Les cas au même titre et aux mêmes étapes, une fois les deux normalisés. |
 | | **Même titre, étapes différentes** | Les cas qui partagent un titre mais pas leurs étapes, et ne sont pas déjà comptés en doublons. |
-| | **Coquilles vides** | Les cas sans étape rédigée ni description. |
+| | **Coquilles vides** | Les cas sans étape rédigée ni description. Un appel d'étape partagée compte comme une étape rédigée. |
 | | **Images lourdes dans les étapes** | Les cas dont le champ des étapes dépasse 100 000 caractères, le plus souvent à cause de captures d'écran collées. Le plus lourd en premier. |
 
 Chaque constat affiche son compteur et son critère de détection. **À revoir** ouvre la liste des cas, chacun étant un lien vers Azure DevOps ; **Voir dans la vue plate** filtre la vue plate sur le constat ; **Exporter tout** produit un classeur Excel nommé `TestPulse_HealthCheck_…`, avec un onglet par constat et une synthèse qui dit qui a analysé le contenu, et quand.
+
+## Étapes partagées
+
+Un appel d'étape partagée compte pour **une étape rédigée**, et l'identifiant de l'étape partagée fait partie de ce qui est comparé.
+
+- Un cas fait uniquement d'étapes partagées n'est pas une coquille vide.
+- Deux cas de même titre qui appellent des étapes partagées **différentes** sont listés sous **Même titre, étapes différentes**.
+- Deux cas de même titre, aux mêmes étapes propres et aux mêmes étapes partagées, sont des quasi-doublons.
+
+Le texte d'une étape partagée n'est pas lu : deux étapes partagées distinctes au texte identique sont vues comme différentes, et la place des étapes partagées parmi les étapes propres d'un cas n'est pas comparée.
+
+<Note>Les étapes partagées sont comptées depuis la version 2.79.1. À la première ouverture du Repository après cette mise à jour, le contenu du projet a été réanalysé, une fois.</Note>
 
 ## Pourquoi les images lourdes comptent
 

@@ -6,6 +6,30 @@ icon: "clock"
 
 <Note>Les versions récentes sont détaillées sur cette page. Les versions antérieures à 2.25.0 sont résumées en fin de page ; les guides liés décrivent le fonctionnement actuel.</Note>
 
+<Update label="v2.80.0" description="2026-12-22">
+
+**Les listes du Repository s'affichent tout de suite, 200 cas à la fois.** Un dossier, *Non classés*, un résultat de recherche, *Non planifiés* et la vue plate — y compris filtrée depuis un constat du Health Check — dessinent 200 cas, puis 200 de plus à la demande. Sur un projet de 9 000 cas, ouvrir un dossier ou taper une recherche faisait attendre une dizaine de secondes, parce que la liste dessinait tous les cas d'un coup. Une liste s'affiche désormais tout de suite, quel que soit le nombre de cas.
+
+**Un pied de liste dit ce qui n'est pas affiché.** Dès que des cas ne sont pas dessinés, un pied sous la liste indique *200 sur 9000 affichés* et porte un bouton, **Afficher les 200 suivants**, ou ce qui reste. Arriver en bas de la liste dessine les cas suivants sans clic quand le navigateur le permet ; le bouton fonctionne toujours, à la souris comme au clavier. Une liste de 200 cas ou moins s'affiche exactement comme avant, sans pied.
+
+**La recherche ne retarde jamais la frappe.** Chaque caractère apparaît aussitôt dans le champ de recherche ; la liste suit quand la frappe se calme. Le résultat est le même qu'avant : titre, identifiant ou tag, sans tenir compte de la casse ni des accents, sur tout le projet.
+
+**Les actions portent toujours sur la liste entière.** *Tout sélectionner* sélectionne tous les cas du dossier ou du résultat, dessinés ou non. Le tri, les rangs, les actions en lot et le glisser-déposer sont inchangés. Changer de dossier, de vue, de recherche ou de filtre de constat fait repartir la liste à 200 cas.
+
+Deux limites à connaître : faire défiler plusieurs milliers de cas finit par tous les dessiner, et la recherche du navigateur (Ctrl+F) ne trouve que les cas dessinés, alors que la recherche du Repository porte sur tous les cas du projet. Aucun scope, aucune dépendance ni aucune route Azure DevOps n'est ajouté. Voir [Organiser à grande échelle](/fr/test-repository/organize).
+
+</Update>
+
+<Update label="v2.79.1" description="2026-12-22">
+
+**Health Check : l'écran ne se fige plus pendant l'analyse du contenu.** Sur un projet d'environ 8 000 cas, la première analyse prenait 22 minutes pendant lesquelles le Repository ne répondait pas, alors que lire le contenu prend moins d'une minute. Chaque lot de cas analysés redessinait tout le Repository. La progression se dessine désormais seule : l'arbre reste utilisable, et les constats de contenu s'affichent toujours en une fois à la fin, jamais un total partiel.
+
+**Health Check : une étape partagée compte comme une étape.** Un cas fait uniquement d'étapes partagées était rangé parmi les **Coquilles vides**, et deux cas de même titre qui appellent des étapes partagées différentes étaient rangés parmi les **Cas quasi-doublons**. Chaque appel d'étape partagée compte désormais pour une étape rédigée, et son identifiant fait partie de ce qui est comparé. Le texte d'une étape partagée n'est pas lu : deux étapes partagées distinctes au texte identique sont vues comme différentes.
+
+**Le projet est réanalysé, une fois.** À la première ouverture du Repository après la mise à jour, le contenu de tous les cas est réanalysé, automatiquement. L'analyse faite par la 2.79.0 n'est pas reprise. Voir le [Health Check](/fr/test-repository/health-check).
+
+</Update>
+
 <Update label="v2.79.0" description="2026-12-22">
 
 **Le Repository s'ouvre tout de suite, même sur plusieurs milliers de cas.** Ouvrir le Repository relisait tous les cas de test du projet avec tous leurs champs, à chaque fois : environ 100 secondes sur un projet de 8 000 cas dont les étapes portent des captures d'écran collées. Il ne lit plus que les quatre champs que l'arbre affiche, garde un cache réellement écrit, et affiche l'arbre tout de suite les fois suivantes. Une ligne d'état, à côté de **Actualiser**, dit ce qui est vérifié en arrière-plan : les cas créés, supprimés ou modifiés depuis la dernière vérification.
